@@ -17,7 +17,9 @@ const key=c.randomBytes(32),salt=c.randomBytes(16);
 const wrapped=seal(key,c.pbkdf2Sync(initial,salt,600000,32,'sha256'));
 const pageKey=c.randomBytes(32);
 env.DASARANG_PAGE_V11=pageKey.toString('base64');
-const payload=seal(require('node:zlib').gzipSync(fs.readFileSync(process.argv[3]||'CCIS_v0.22/static/designer.html')),pageKey);
+const webPage=process.argv[3]?fs.readFileSync(process.argv[3]):
+ require(require('node:path').resolve(root,'scripts/compose.cjs')).compose(fs.readFileSync('CCIS_v0.22/static/designer.html','utf8'));
+const payload=seal(require('node:zlib').gzipSync(webPage),pageKey);
 const origin='https://unit.invalid';
 (async()=>{
 const src=fs.readFileSync(root+'/dist/server/index.js','utf8').split('// sealed payload')[0]+'const sealed='+JSON.stringify(payload)+';';
@@ -85,6 +87,23 @@ wa.eval('config.premium=1e7;config.allowance=10;calculate()');
 assert.equal(wa.eval('step'),4);
 assert.equal(wa.eval('output.plans.length'),3);
 wa.switchPlan(2);
+function checkStaffReport(container,amounts){
+ const tabs=container.querySelectorAll('.sheet-tabs [role=tab]');
+ tabs[1].click();
+ const report=container.querySelector('.staff-pane .st-report');
+ assert(report&&!report.closest('.staff-pane').hidden);
+ assert.equal(report.querySelectorAll('.st-row').length,4);
+ assert(!container.querySelector('.client-pane .strategy'));
+ const bars=[...report.querySelectorAll('.st-strip span')];
+ assert.deepEqual(bars.map(b=>Number(b.style.getPropertyValue('--weight'))),amounts);
+ const key=report.querySelector('.st-key');
+ key.click();
+ assert(report.querySelector('.st-detail').textContent.includes(key.firstElementChild.textContent));
+ key.click();
+ tabs[0].click();
+}
+const amounts=Array.from(wa.eval('Object.values(output.plans[planIndex].adjustments).map(b=>b.amountCents)')).sort((a,b)=>b-a);
+if(worker===next)checkStaffReport(c.q('result'),amounts);
 const chosen=wa.eval('output.plans[planIndex].premium');
 wa.beginSave();c.q('saveName').value='저장 테스트 <script>';
 await wa.saveSelected({preventDefault(){}});
@@ -123,6 +142,10 @@ for(const [i,field] of ['세온정밀','종결 확인','확정 보험료 안에�
  wb.showSavedStep(i);
  assert(saved().includes(field),i+' '+saved().slice(0,225));
  assert(!b.d.querySelector('#savedPage input,#savedPage textarea,#savedPage script,#archive img,#savedPage [onclick]'));
+}
+if(!process.argv[4]){
+ checkStaffReport(b.q('savedPage'),amounts);
+ console.log('PASS staff strategy, exact allocation and buyer details after web login and shared-plan restore');
 }
 wb.backToStudio();assert.equal(wb.eval('source.code'),'C001');
 assert(!Buffer.from(db.prepare('SELECT snapshot FROM confirmed_designs').get().snapshot).includes('종결 확인'));
