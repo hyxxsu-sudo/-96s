@@ -276,7 +276,73 @@ header{background:#fff;color:var(--text);border-bottom:1px solid var(--line)}.ba
 .sheet .cautions ul{padding-left:20px}
 .sheet .cautions li{margin:5px 0}
 .sheet .strategy h3{color:#104e9e}
-.sheet .strategy small{margin-left:8px}
+.sheet .strategy{line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;font-size:16px;color:#243c57}
+.sheet .strategy p{margin:0 0 .75em;line-height:inherit;color:inherit}
+.sheet .strategy h4{font-size:1em;margin:1.2em 0 .4em;break-after:avoid}
+.sheet .strategy ul{padding-left:1.35em;margin:0}
+.sheet .strategy li{margin:.45em 0;break-inside:avoid}
+.sheet .strategy p strong{color:#104e9e}
+/* Employee strategy. Keep earlier frozen proposals readable. */
+.sheet .st-report{--ink:#122c4d;--rule:#d9e4f2;--accent:#125cbe;margin-top:2em;font:17px/1.65 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.025em;color:#243c57;font-variant-numeric:tabular-nums}
+.sheet .st-report h3{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #183e6c;padding-bottom:.6em;color:var(--ink);margin:0;font-size:1.68em;line-height:1.3;letter-spacing:-.055em}
+.sheet .st-report h3 small{font-size:.5em;letter-spacing:-.02em;color:#506982}
+.st-report h3 span{border-left:1px solid #c4d3e3;margin-left:.8em;padding-left:.8em}
+.st-row{display:grid;grid-template-columns:20% minmax(0,1fr);gap:1em;padding:1.25em 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.sheet .st-report h4,.sheet .st-report p{margin:0}
+.sheet .st-report h4,.sheet .st-report p strong,.st-report li strong{color:var(--ink);letter-spacing:-.035em}
+.st-row h4 span{color:var(--accent);font-size:.9em;letter-spacing:.04em;margin-right:.8em}
+.st-strip{display:flex;height:.7em;border-radius:4px;overflow:hidden;margin:1em 0 .55em}
+.st-strip span{flex:var(--weight) 1 0%;background:var(--swatch)}
+.st-strip span+span{box-shadow:inset 1px 0 white}
+.st-legend{display:flex;flex-wrap:wrap;gap:.45em 1.6em;font-size:.86em;line-height:1.4}
+.st-legend.st-many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.6em),1fr));column-gap:1.1em}
+.st-key{display:flex;align-items:baseline;gap:.4em;min-width:0}
+.st-key::before,.st-report li::before{content:"";width:.62em;height:.62em;background:var(--swatch);border-radius:2px;flex:none}
+.st-key b{color:var(--ink);font-size:1.04em;white-space:nowrap}
+.st-many b{margin-left:auto}
+.st-key[role=button]{cursor:pointer;border-radius:3px}
+.st-key:is(:focus-visible,:hover,[aria-expanded=true]){outline:2px solid var(--swatch);outline-offset:3px}
+.st-note,.st-detail:empty{display:none}
+.st-detail{margin-top:.85em;background:#f5f9fe;border-left:3px solid var(--swatch);padding:.6em .9em;font-size:.9em}
+.st-strip:has(.st-current) span:not(.st-current){opacity:.4}
+@media print{.st-detail{display:none}.st-strip:has(.st-current) span:not(.st-current){opacity:1}.st-key[role=button]{outline:none}}
+.st-row:has(+.st-results){border:none}
+.st-results{background:#edf5ff;border:0;border-radius:10px;align-items:center;margin:0 -1em;padding:1em}
+.st-figures{display:flex;gap:.65em 5%;align-items:center;flex-wrap:wrap;line-height:1.4;min-width:0}
+.st-figures>div{min-width:0}
+.sheet .st-figures small{display:block;font-size:.8em;font-weight:600;margin-bottom:.18em}
+.st-figures strong{display:block;color:var(--accent);font-size:1.38em;letter-spacing:-.04em}
+.st-status{margin-left:auto;display:flex;align-items:center;color:#006d5b;font-weight:700;font-size:.86em;gap:.42em}
+.st-status b{color:white;background:#006d5b;border-radius:50%;text-align:center;width:1.35em;line-height:1.35}
+.st-miss{color:#944500}.st-miss b{background:#a04e00}
+.sheet .st-figures p{flex-basis:100%;color:#884000;font-size:.92em}
+.st-options{break-inside:avoid;margin-top:1.3em}
+.sheet .st-options ul{display:grid;grid-template-columns:1fr 1fr;padding:0;margin-top:.6em;list-style:none}
+.sheet .st-options li{font-size:.91em;position:relative;padding:0 1.4em 0 1.25em;margin:0}
+.sheet .st-options li+li{border-left:1px solid var(--rule);padding:0 0 0 3em}
+.st-report li::before{position:absolute;background:#2271cd;border-radius:50%;width:.47em;height:.47em;top:.62em;margin-left:-1.2em}
+@media screen and (max-width:900px){
+ .sheet .st-report{font-size:15px}
+ .st-row{grid-template-columns:minmax(0,1fr);gap:.55em;padding:1em 0}
+ .st-results{margin:0;padding:1em}
+ .st-figures strong{font-size:1.17em}
+ .st-figures{gap:.6em 1.3em}
+ .st-status{margin-left:0}
+ .sheet .st-options ul{grid-template-columns:minmax(0,1fr);gap:.75em}
+ .sheet .st-options li,.sheet .st-options li+li{border:0;padding:0 0 0 1.25em}
+}
+@media screen and (max-width:540px){
+ .sheet .st-report h3{font-size:1.45em}
+ .st-figures{display:grid;grid-template-columns:minmax(0,1fr)}
+ .st-legend{gap:.45em 1em}
+}
+@media print{
+ .sheet .st-report{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .st-row{padding:.84em 0}
+ .st-results{padding:.8em;margin:0 -.8em}
+ .st-legend{font-size:.9em}
+ .st-figures strong{font-size:1.25em}
+}
 .sheet .formula{line-height:1.55;margin:10px 0 15px}
 @media(max-width:840px){
  .sheet-facts{grid-template-columns:1fr}
@@ -298,6 +364,7 @@ header{background:#fff;color:var(--text);border-bottom:1px solid var(--line)}.ba
  .sheet h3{font-size:11pt;margin:4mm 0 2mm;break-after:avoid}
  .sheet-sub,.premium-line,.sheet-title,.sheet .formula{break-inside:avoid}
  .sheet .formula,.sheet .cautions li,.sheet small{font-size:8.5pt}
+ .sheet .strategy,.sheet .strategy p,.sheet .strategy li{font-size:9pt;line-height:1.5;orphans:2;widows:2}
  .sheet-facts:not(.wide){grid-template-columns:1fr 1fr}
  .sheet-facts>div,.sheet-facts.wide>div{grid-template-columns:32mm 1fr}
  .sheet-facts dt,.sheet-facts dd{font-size:8.5pt;padding:1.25mm 1.8mm}
@@ -2084,40 +2151,289 @@ function basisTable(details,ids){
 }
 
 
-function proposalStrategy(p,g,details,members,options){
- const sum=(rows,f)=>rows.reduce((s,b)=>s+f(b),0);
- const amount=rows=>sum(rows,b=>b.amountCents)/100;
- const pct=n=>(100*n).toFixed(1)+"%";
- const names=rows=>rows.slice(0,2).map(b=>b.name).join("·")+(rows.length>2?" 외 "+(rows.length-2)+"곳":"");
- const lines=[],add=(label,value)=>lines.push([label,value]);
- const goal=g.pair==="ar"?"가입 "+fmt(g.target)+" · 요율 "+rateText(g.rate)+" (각 ±2%)":"보험료 "+fmt(g.low)+" ~ "+fmt(g.high)+(g.pair==="pr"?" · 요율 "+rateText(g.rate):" · 가입매출채권 최대화");
- add(planTitle(planIndex),goal+" / "+(meets(g,p)?"충족":"목표와 차이 있음"));
- const core=members.filter(b=>b.amount*100>=g.base*5);
- const rest=members.filter(b=>b.amount*100<g.base*5);
- if(core.length)add("기준금액 5% 이상",names(core)+" · 가입 "+fmt(amount(core))+" ("+pct(amount(core)/p.amount)+")");
- if(rest.length)add("2% 이상 5% 미만",rest.length+"곳 편입 · 가입 "+fmt(amount(rest))+" ("+pct(amount(rest)/p.amount)+")");
- const up=members.filter(b=>b.amount>b.sales).sort((a,b)=>(b.amount-b.sales)-(a.amount-a.sales));
- const promoted=up.filter(b=>b.sales*100<2*g.base&&b.amount*100>=2*g.base);
- if(promoted.length)add("2% 기준 충족",names(promoted)+" · 추정액 상향으로 가입 "+fmt(amount(promoted))+" 확보");
- else if(up.length)add("대상채권 추정",names(up)+" · 최근 4분기 대비 "+fmt(sum(up,b=>b.amount-b.sales))+" 증액");
- const cut=members.filter(b=>b.cuts?.goal>0).sort((a,b)=>b.cuts.goal-a.cuts.goal);
- if(cut.length)add("목표 조정",names(cut)+" · 가입 가능액 대비 "+fmt(sum(cut,b=>b.cuts.goal)/100)+" 감액");
- const requested=details.filter(b=>b.submission);
- if(requested.length)add("희망액 반영",requested.filter(b=>p.ids.includes(b.id)&&b.cover===b.submission.desiredCover).length+" / "+requested.length+"곳 요청액 일치");
- const bound=members.filter(b=>b.cuts?.limit||b.cuts?.contract);
- if(bound.length)add("한도 반영",names(bound)+" · "+[bound.some(b=>b.cuts.limit)?"구매자 잔여한도":"",bound.some(b=>b.cuts.contract)?"계약자 한도":""].filter(Boolean).join(" 및 ")+" 적용");
- if(options.review.length)add("심사자 제외",names(options.review)+" · 5% 이상 별도 판단");
- for(const [label,rows,count,factor] of options.choices){
-  if(count)add(label,(rows.length===count?names(rows):count+"곳")+" 제외 · 위험도 반영비율 +"+Math.round(100*factor)+"%p");
+// Format exact won values without rounding a budget boundary up or down.
+function strategyMoney(n){
+ const units=[[1e12,"조"],[1e8,"억"],[1e4,"만"],[1,""]];
+ const text=units.map(([unit,label])=>{
+  const v=Math.floor(n/unit);n-=v*unit;
+  return v?v.toLocaleString("ko-KR")+label:"";
+ }).filter(Boolean).join(" ")||"0";
+ return text+(/[조억만]$/.test(text)?" 원":"원");
+}
+function strategyNames(rows){
+ if(rows.length>2)return rows[0].name+" 외 "+(rows.length-1)+"곳";
+ return rows.map(b=>b.name).join("·");
+}
+function particle(name,pair){
+ const last=name.charCodeAt(name.length-1)-0xac00;
+ return name+pair[last>=0&&last<11172&&last%28!==0?0:1];
+}
+
+// Hold selected amounts and terms fixed. Reprice only eligible optional buyers,
+// at their submitted estimates and the engine's first valid term. This is
+// an illustration, not a new search or a minimum required premium.
+function quoteWithOptional(g,members,extra){
+ if(!extra.length)return null;
+ if(g.wantedOnly)return {block:"희망 명단에 있는 구매자만 가입하도록 설정했습니다."};
+ if(g.unlimited===false&&members.length+extra.length>g.maxBuyers)
+  return {block:"모두 포함하면 설정한 가입 한도 "+g.maxBuyers+"곳을 넘습니다."};
+ if(extra.some(b=>!(b.cover>0)||b.cover<b.minUnits*coverUnit||b.cover>b.remaining||b.amount!==b.originalEstimate))return null;
+ return repriceStrategy(g,members.concat(extra),0);
+}
+function repriceStrategy(g,selected,extraFactor){
+ const rows=selected.map(b=>{
+  // 'details' contains the final cover and term but cached risk fields
+  // may still correspond to the term used before optimization.
+  const priced=prepare(b,g.base);
+  return {...b,cycleRisk:priced.cycleRisk,risky:priced.risky};
+ });
+ const total=f=>rows.reduce((sum,b)=>sum+f(b),0);
+ const cover=g.used+total(b=>b.cover);
+ if(cover>contractCap(g.usedRisk+total(b=>b.contractRisk?b.cover:0),cover))
+  return {block:"현재 배분을 유지한 채 모두 편입하면 계약자의 보험한도를 넘습니다."};
+ const amount=total(b=>b.amountCents);
+ const q=quote(rows,amount,{...g,extra:extraFactor});
+ if(!q)return null;
+ const actual={target:amount/100,rate:q.rate,premium:q.premium};
+ return {...q,amount:actual.target,errors:targetPairs[g.pair].map(k=>relativeError(k,actual,g))};
+}
+
+function strategyPurpose(g){
+ return {max:"보험료 예산",ar:"가입매출채권과 요율 목표",pr:"보험료와 요율 목표",ap:"가입매출채권과 보험료 목표"}[g.pair];
+}
+function strategyAllocation(p,g,ranked){
+ const top=ranked.slice(0,2);
+ const share=Number((top.reduce((n,b)=>n+b.amountCents,0)/p.amount).toFixed(1));
+ const limited=ranked.filter(b=>b.cuts.limit>=100&&!b.cuts.goal&&!b.cuts.contract);
+ const reduced=ranked.filter(b=>b.cuts.goal>=100).sort((a,b)=>b.cuts.goal-a.cuts.goal);
+ const pooled=ranked.filter(b=>b.cuts.contract>0);
+ const requested=ranked.filter(b=>b.submission&&b.cover===b.submission.desiredCover);
+ const growth=ranked.filter(b=>b.amount>b.originalEstimate);
+ const full=top.every(b=>!b.cuts.goal&&!b.cuts.contract&&!b.cuts.wish&&b.cuts.limit<100&&b.amount===b.estimateMax);
+ const subject=particle(top[0].name,"과와")+" "+top[1].name;
+ const largestSales=top.every(b=>ranked.slice(2).every(a=>b.sales>=a.sales));
+ const lead=full&&largestSales
+  ?"거래 규모가 큰 "+subject+"에 가입 가능액을 전액 반영해 전체 가입매출채권의 "+share+"%를 배분했습니다."
+  :subject+"에 배분한 금액은 전체 가입매출채권의 "+share+"%입니다.";
+ const reasons=[];
+ const peerOf=b=>ranked.find(a=>a.sales===b.sales&&a.amount===b.amount&&a.acceptance===b.acceptance&&a.days===b.days&&a.amountCents>b.amountCents);
+ const matched=limited.find(b=>!b.cuts.wish&&peerOf(b));
+ if(matched){
+  const peer=peerOf(matched);
+  reasons.push(particle(matched.name,"은는")+" "+particle(peer.name,"과와")+" 거래 규모가 같지만 구매자 잔여한도 때문에 가입매출채권을 "+strategyMoney((peer.amountCents-matched.amountCents)/100)+" 적게 배분했습니다.");
  }
- add("요율 결정 요인","가중평균 결제 "+p.days.toFixed(1)+"일 (반영 "+pct(p.periodFactor)+") · 고위험업종 비중 "+pct(p.riskShareForPrice)+" (할증 "+pct(p.surcharge)+")"+(g.discount?" · 창업 할인 "+pct(g.discount):""));
- const i=planIndex?0:1,q=output.plans[i];
- if(q){
-  const delta=(v,f)=>(v>0?"+":v<0?"−":"")+f(Math.abs(v));
-  const a=p.ids.filter(id=>!q.ids.includes(id)).length,d=q.ids.filter(id=>!p.ids.includes(id)).length;
-  add((i+1)+"안 대비",(a||d?"추가 "+a+"곳 · 제외 "+d+"곳":"동일 구매자")+" / 가입 "+delta(p.amount-q.amount,fmt)+" · 요율 "+delta(p.rateUnits-q.rateUnits,n=>(n/1000).toFixed(3)+"%p")+" · 보험료 "+delta(p.premium-q.premium,fmt));
+ if(pooled.length)reasons.push("계약자의 남은 보험한도에 맞춰 "+strategyNames(pooled)+"의 보험금액을 줄였습니다.");
+ if(requested.length)reasons.push(strategyNames(requested)+"의 희망 보험금액은 신청서대로 전액 반영했습니다.");
+ if(reduced.length){
+  const purpose=strategyPurpose(g);
+  reasons.push(purpose+"에 맞추기 위해 "+strategyNames(reduced)+"의 가입매출채권을 배정 가능액보다 총 "+strategyMoney(reduced.reduce((s,b)=>s+b.cuts.goal,0)/100)+" 줄였습니다.");
  }
- return `<div class="strategy"><h3>설계전략 <small>${planIndex+1}안</small></h3>${proposalFacts(lines,true)}</div>`;
+ if(limited.length&&!matched)reasons.push(strategyNames(limited)+"의 보험금액은 구매자별 잔여한도에 맞춰 줄였습니다.");
+ if(growth.length)reasons.push(strategyNames(growth)+"의 가입금액은 최근 거래액보다 높게 추정한 매출채권을 기준으로 산정했습니다.");
+ if(!reasons.length)reasons.push("구매자별 대상채권에 등급별 인수비율을 적용하고 결제기간에 따라 보험금액을 산정했습니다.");
+ return [lead,...reasons.slice(0,2)].join(" ");
+}
+
+function strategyChoices(p,g,members,{review,choices}){
+ const [,prime,nPrime]=choices[0], [,small,nSmall]=choices[1];
+ // The search decides who can be omitted before raising estimates.
+ const kept=members.filter(b=>classify({...b,amount:b.originalEstimate},g.base)==="선택권 자동 탐색");
+ const promoted=members.filter(b=>b.originalEstimate*100<g.base*2&&b.amount*100>=g.base*2);
+ const omitted=[...small,...prime];
+ const lines=[];
+ if(nSmall){
+  const who=small.length===nSmall?strategyNames(small):nSmall+"곳";
+  lines.push("구매자 선택권을 행사해 "+(kept.length?particle(strategyNames(kept),"은는")+" 포함하고 ":"")+particle(who,"은는")+" 제외했습니다.");
+ }else if(kept.length){
+  const allRequested=kept.every(b=>b.submission);
+  const group=kept.length>2?kept.length+"곳":strategyNames(kept);
+  if(allRequested)lines.push("신청서에 기재된 "+particle(group,"을를")+" 포함하기 위해 구매자 선택권을 행사하지 않았습니다.");
+  else if(meets(g,p))lines.push("선택권 대상 "+particle(group,"을를")+" 포함해도 목표를 충족하므로 구매자 선택권을 행사하지 않았습니다.");
+  else lines.push("선택권 대상 "+particle(group,"을를")+" 포함해 소액 구매자 제외에 따른 위험도 가산을 피했습니다.");
+ }else if(promoted.length)lines.push(particle(strategyNames(promoted),"은는")+" 대상채권 추정액을 높여 2% 기준을 충족했습니다. 별도로 구매자 선택권을 행사하지 않았습니다.");
+ else lines.push("접수 당시 2% 이상 5% 미만 구간에서 선택권을 행사할 수 있는 구매자가 없었습니다.");
+ if(nPrime)lines.push("우량 구매자 "+particle(prime.length===nPrime?strategyNames(prime):nPrime+"곳","은는")+" 별도 기준에 따라 제외했습니다.");
+ if(review.length)lines.push(particle(strategyNames(review),"은는")+" 심사자의 제외 결정을 반영했습니다.");
+ const comparison=omitted.length===nPrime+nSmall?quoteWithOptional(g,members,omitted):null;
+ if(comparison?.block)lines.push(comparison.block);
+ else if(comparison){
+  const q=comparison;
+  const subject=omitted.length===1?particle(omitted[0].name,"을를"):"제외한 "+omitted.length+"곳을";
+  const impact="기존 배분을 유지하고 "+subject+" 접수액 기준으로 추가하면 ";
+  const risk=omitted.length===1&&omitted[0].pd!=null&&members.every(b=>b.pd!=null&&b.pd<omitted[0].pd)&&q.averageRisk>p.averageRisk;
+  const money="예상 보험료가 "+strategyMoney(q.premium);
+  if(g.fixed&&q.premium>g.high){
+   lines.push(impact+money+"으로 예산 상한을 "+strategyMoney(q.premium-g.high)+" 초과합니다.");
+   if(risk&&q.rate>p.rate)lines.push("제외 시 위험도 반영비율이 "+Math.round(100*(p.smallFactor+p.primeFactor))+"%p 높아지지만, 부도확률이 높은 "+particle(omitted[0].name,"이가")+" 빠져 최종 요율은 낮아집니다.");
+  }else if(g.fixed&&q.premium<g.low)lines.push(impact+money+"으로 희망 범위 하한보다 "+strategyMoney(g.low-q.premium)+" 낮습니다.");
+  else if(!g.fixed&&q.errors[0]>tolerance)lines.push(impact+"가입매출채권이 "+strategyMoney(q.amount)+"으로 목표 범위를 벗어납니다.");
+  else if((g.pair==="ar"||g.pair==="pr")&&!meets(g,q))lines.push(impact+"보험료율이 "+q.rate.toFixed(3)+"%로 목표 범위를 벗어납니다.");
+  else lines.push(impact+money+"입니다.");
+  if(q.premium<p.premium&&q.rate<p.rate){
+   const factor=Math.round(100*(p.smallFactor+p.primeFactor));
+   lines.push("이때 제외에 따른 위험도 가산 "+factor+"%p가 사라지고, 보험료율은 "+p.rate.toFixed(3)+"%에서 "+q.rate.toFixed(3)+"%로 낮아집니다.");
+  }
+ }else if(nPrime+nSmall)lines.push("제외에 따른 위험도 반영비율 증가분을 보험료에 반영했습니다.");
+ return {decision:lines[0],reason:lines.slice(1).join(" "),comparison,omitted,kept};
+}
+
+function strategyOptions(p,g,choice){
+ const m=strategyMoney,ok=meets(g,p),q=choice.comparison;
+ const keep=g.pair==="max"?"현재 보험료 예산을 유지하고 싶은 경우":g.pair==="pr"?"보험료와 요율 목표를 유지하고 싶은 경우":"현재 가입금액과 "+(g.pair==="ap"?"보험료":"요율")+" 목표를 유지하고 싶은 경우";
+ const match=output.plans.findIndex(a=>a!==p&&meets(g,a));
+ const first=ok?[keep,(choice.omitted.length===1?particle(choice.omitted[0].name,"을를")+" 제외한 ":"")+"현재 설계안을 추천합니다."]:
+  match>=0?[keep,"설정한 목표를 충족하는 "+(match+1)+"안을 확인해 주세요."]:
+  [keep,"현재 안은 목표와 차이가 있어 구매자별 가입금액과 결제기간을 다시 검토해 주세요."];
+ if(q?.premium!=null){
+  const all=p.ids.length+choice.omitted.length===output.all.length;
+  const title=all?"모든 거래처의 보장을 희망하는 경우":choice.omitted.length===1?choice.omitted[0].name+"까지 보장하고 싶은 경우":"선택 대상 전체를 보장하고 싶은 경우";
+  const rounded=Math.round(q.premium/10000)*10000;
+  const adjust=g.allowance>0&&rounded>g.premium&&Math.abs(q.premium-rounded)<=g.allowance*10000;
+  const detail=g.pair==="max"&&q.premium>g.high
+   ?(adjust?"목표 보험료를 약 "+m(rounded)+"으로 높이면 ":"보험료 상한을 "+m(q.premium)+" 이상으로 높이면 ")+(choice.omitted.length===1?choice.omitted[0].name+"까지 포함할 수 있습니다.":"기존 배분을 유지한 채 추가할 수 있습니다.")
+   :g.fixed&&q.premium<g.low?"보험료 하한을 "+m(q.premium)+" 이하로 조정해 다시 비교해 주세요."+(g.pair==="pr"?" 이때 요율은 "+q.rate.toFixed(3)+"%입니다.":"")
+   :"추가 편입 시 예상 보험료는 "+m(q.premium)+", 요율은 "+q.rate.toFixed(3)+"%입니다."+(meets(g,q)?"":" 목표 조건을 다시 확인해 주세요.");
+  return [first,[title,detail]];
+ }
+ if(q?.block)return [first,["가입 대상을 늘리고 싶은 경우",g.wantedOnly?"희망 구매자 명단을 확인하고 대상 범위를 다시 설정해 주세요.":g.unlimited===false&&p.ids.length+choice.omitted.length>g.maxBuyers?"가입 구매자 수 상한을 조정한 뒤 다시 설계해 주세요.":"기존 거래처의 배분금액을 줄여 계약자 한도 내에서 다시 설계해 주세요."]];
+ const others=output.plans.map((plan,i)=>({plan,i})).filter(({plan})=>plan!==p);
+ const best=others.find(({plan:a})=>meets(g,a)&&a.amount>p.amount)
+  ||others.find(({plan:a})=>meets(g,a)&&a.premium<p.premium)
+  ||others.find(({plan:a})=>a.amount>p.amount||a.premium<p.premium||a.rate<p.rate);
+ if(best){
+  const {plan:a,i}=best;
+  const priority=a.amount>p.amount?"가입매출채권을 늘리고 싶은 경우":a.premium<p.premium?"보험료를 줄이고 싶은 경우":"요율을 낮추고 싶은 경우";
+  const metric=a.amount<=p.amount&&a.premium>=p.premium?"보험료율 "+a.rate.toFixed(3)+"%":"가입매출채권 "+m(a.amount)+(targetPairs[g.pair].includes("rate")?", 보험료율 "+a.rate.toFixed(3)+"%":"");
+  return [first,[priority,(i+1)+"안은 "+metric+", 예상 보험료 "+m(a.premium)+"입니다."+(meets(g,a)?"":" 목표 범위를 벗어나는 참고안입니다.")]];
+ }
+ // Compare a single voluntary omission only when it preserves the five-buyer minimum.
+ if(!p.smallOmitted&&p.ids.length>5){
+  const rows=output.all.filter(b=>p.ids.includes(b.id)).map(b=>({...b,...p.adjustments[b.id]}));
+  const candidates=choice.kept.filter(b=>!b.submission).map(b=>({
+   b,alt:repriceStrategy(g,rows.filter(a=>a.id!==b.id),p.primeFactor+.05)
+  })).filter(({alt})=>alt?.premium<p.premium).sort((a,b)=>a.alt.premium-b.alt.premium);
+  if(candidates.length){
+   const {b,alt}=candidates[0];
+   return [first,["보험료를 줄이고 싶은 경우",particle(b.name,"을를")+" 제외하면 보험료는 "+m(alt.premium)+"으로 줄지만 해당 거래처는 보장되지 않습니다."+(meets(g,alt)?"":" 목표 조건 조정이 필요합니다.")]];
+  }
+ }
+ return [first,["보험료 부담을 줄이고 싶은 경우","가입매출채권을 낮춰 다시 설계한 뒤 줄어드는 보장 범위를 확인해 주세요."]];
+}
+// Escape company names before highlighting currency and percentages.
+function strategyEmphasis(text){
+ return esc(text).replace(/(?:[\d,]+(?:조|억|만) ?)*[\d,]+(?:[조억만] )?원(?:\(±[^()<>]*원\))?|[\d,]+(?:\.\d+)?%p?/g,"<strong>$&</strong>");
+}
+function strategyBuyerReason(b,g){
+ const parts=[];
+ if(b.submission&&b.cover===b.submission.desiredCover)parts.push("신청서의 희망 보험금액을 전액 반영했습니다.");
+ else if(b.cuts.wish)parts.push("신청서의 희망 보험금액을 상한으로 적용했습니다.");
+ if(b.cuts.limit)parts.push("구매자 잔여한도에 맞춰 보험금액을 제한했습니다.");
+ if(b.cuts.contract)parts.push("계약자 전체 한도에 맞춰 가입매출채권을 "+strategyMoney(b.cuts.contract/100)+" 줄였습니다.");
+ if(b.cuts.goal>=100)parts.push(strategyPurpose(g)+"에 맞춰 가입매출채권을 "+strategyMoney(b.cuts.goal/100)+" 줄였습니다.");
+ if(!parts.length)parts.push("산정된 가입 가능액을 추가 감액 없이 반영했습니다.");
+ return "대상채권 "+strategyMoney(b.amount)+"에 인수비율 "+b.acceptance+"%와 결제기간 "+b.days+"일을 적용했습니다. "+parts.join(" ");
+}
+function strategyChart(ranked,g){
+ const sum=ranked.reduce((n,b)=>n+b.amountCents,0);
+ // Distribute rounding remainders for a displayed total of 100.0%.
+ const rows=ranked.map(b=>{
+  const units=b.amountCents*1000/sum;
+  return {b,tenths:Math.floor(units),remainder:units%1};
+ });
+ const left=1000-rows.reduce((n,r)=>n+r.tenths,0);
+ [...rows].sort((a,b)=>b.remainder-a.remainder).slice(0,left).forEach(r=>r.tenths++);
+ const keys=rows.map(({b,tenths})=>{
+  const percent=tenths?(tenths/10).toFixed(1)+"%":"&lt;0.1%";
+  return '<span class="st-key st-cents-'+b.amountCents+'"><span>'+esc(b.name)+'</span><b>'+percent+'</b><span class="st-note">'+esc(strategyBuyerReason(b,g))+'</span></span>';
+ }).join("");
+ return '<div class="st-chart"><div class="st-strip"></div><div class="st-legend'+(rows.length>6?' st-many':'')+'">'+keys+'</div></div>';
+}
+// Saved pages retain structural classes only. Rebuild chart styles from numeric
+// amounts for both live and archived proposals without restoring arbitrary CSS.
+function wireStrategyChart(box){
+ const strip=box.querySelector(".st-strip");
+ if(!strip)return;
+ strip.replaceChildren();
+ strip.setAttribute("aria-hidden","true");
+ const colors=["#1859ab","#3986d6","#75b8e9","#237d82","#65bfaf","#e8a34b","#c47258","#846ac0","#b18dd9","#446488","#8399ba","#609557","#a6b962"];
+ const detail=document.createElement("div");
+ detail.className="st-detail";
+ detail.setAttribute("aria-live","polite");
+ strip.parentNode.append(detail);
+ const keys=box.querySelectorAll(".st-key");
+ keys.forEach((key,i)=>{
+  const cents=Number(key.className.match(/\bst-cents-(\d+)\b/)?.[1]);
+  if(!Number.isSafeInteger(cents)||cents<=0)return;
+  const segment=document.createElement("span");
+  const color=colors[i]||"hsl("+Math.round(i*137.508%360)+" 51% 46%)";
+  segment.style.setProperty("--weight",String(cents));
+  segment.style.setProperty("--swatch",color);
+  key.style.setProperty("--swatch",color);
+  const label=key.firstElementChild?.textContent+" · "+strategyMoney(cents/100)+" · "+key.querySelector("b")?.textContent;
+  segment.title=label;
+  strip.append(segment);
+  const note=key.querySelector(".st-note")?.textContent;
+  if(!note)return;
+  key.title=label+" · 배분 근거 보기";
+  key.tabIndex=0;
+  key.setAttribute("role","button");
+  key.setAttribute("aria-expanded","false");
+  key.setAttribute("aria-label",label+" 배분 근거");
+  key.onclick=()=>{
+   const open=key.getAttribute("aria-expanded")!=="true";
+   keys.forEach(k=>k.setAttribute("aria-expanded",String(open&&k===key)));
+   for(const bar of strip.children)bar.classList.toggle("st-current",open&&bar===segment);
+   detail.style.setProperty("--swatch",color);
+   detail.textContent=open?label+" — "+note:"";
+  };
+  key.onkeydown=e=>{
+   if(e.key==="Enter"||e.key===" "||(e.key==="Escape"&&key.getAttribute("aria-expanded")==="true")){
+    e.preventDefault();key.click();
+   }
+  };
+ });
+}
+function strategyResult(p,g){
+ const ok=meets(g,p),m=strategyMoney;
+ const reasons=[];
+ if(g.fixed){
+  if(p.premium<g.low)reasons.push("보험료가 하한보다 "+m(g.low-p.premium)+" 낮습니다.");
+  if(p.premium>g.high)reasons.push("보험료가 상한보다 "+m(p.premium-g.high)+" 높습니다.");
+  if(g.pair==="pr"&&p.rateUnits!==Math.round(g.rate*1000))
+   reasons.push("보험료율이 목표보다 "+(Math.abs(p.rate-g.rate)).toFixed(3)+"%p "+(p.rate>g.rate?"높습니다.":"낮습니다."));
+ }else{
+  const actual={target:p.amount,rate:p.rate,premium:p.premium};
+  targetPairs[g.pair].forEach((key,i)=>{
+   if(p.errors[i]>tolerance)reasons.push(({target:"가입매출채권이",rate:"보험료율이",premium:"보험료가"})[key]+" 목표보다 "+(p.errors[i]*100).toFixed(2)+"% "+(actual[key]>g[key]?"높습니다.":"낮습니다."));
+  });
+ }
+ const metric=(label,value)=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>';
+ return '<div class="st-figures">'+metric("예상 보험료",m(p.premium))+metric("보험가입매출채권",m(p.amount))+
+  (targetPairs[g.pair].includes("rate")?metric("보험료율",p.rate.toFixed(3)+"%"):"")+
+  (ok?'<span class="st-status"><b>✓</b>목표 충족</span>':'<span class="st-status st-miss"><b>!</b>목표 미충족</span><p>'+esc(reasons.join(" "))+'</p>')+'</div>';
+}
+function proposalStrategy(p,g,members,options){
+ const m=strategyMoney;
+ const budget=m(g.premium)+(g.allowance?"(±"+m(g.allowance*10000)+")":"");
+ const intent={
+  max:"희망 보험료 "+budget+"에 맞춰 보험가입매출채권을 최대한 확보하는 것이 목표입니다.",
+  ar:"보험가입매출채권 "+m(g.target)+"과 보험료율 "+rateText(g.rate)+"를 각각 목표의 ±2% 이내로 맞추는 설계입니다.",
+  pr:"희망 보험료 "+budget+"에 맞추면서 목표 보험료율 "+rateText(g.rate)+"에 최대한 가깝게 설계했습니다.",
+  ap:"보험가입매출채권 "+m(g.target)+"과 보험료 "+m(g.premium)+"을 각각 목표의 ±2% 이내로 맞추는 설계입니다."
+ }[g.pair];
+ const ranked=[...members].sort((a,b)=>b.amountCents-a.amountCents);
+ const choice=strategyChoices(p,g,members,options);
+ const bullets=strategyOptions(p,g,choice).map(([label,value])=>'<li><strong>'+esc(label)+'</strong><br>'+strategyEmphasis(value)+'</li>').join("");
+ const row=(num,title,body,cls="")=>'<div class="st-row'+cls+'"><h4><span>'+num+'</span>'+title+'</h4>'+body+'</div>';
+ const ref=output.plans[0];
+ const delta=p.amount-ref.amount;
+ const compare=p!==ref&&delta?" 이 안은 1안보다 가입매출채권이 "+m(Math.abs(delta))+" "+(delta>0?"많습니다.":"적습니다."):"";
+ return '<div class="strategy st-report"><h3>설계전략<small>다사랑보험<span>직원용</span></small></h3>'+
+  row("01","설계 목표",'<p>'+strategyEmphasis(intent+compare)+'</p>')+
+  row("02","구매자별 배분",'<div><p>'+strategyEmphasis(strategyAllocation(p,g,ranked))+'</p>'+strategyChart(ranked,g)+'</div>')+
+  row("03","선택권 판단",'<p><strong>'+esc(choice.decision)+'</strong> '+strategyEmphasis(choice.reason)+'</p>')+
+  row("04","설계 결과",strategyResult(p,g)," st-results")+
+  '<div class="st-options"><h4>고객의 우선순위에 따라 다른 설계도 가능합니다.</h4><ul>'+bullets+'</ul></div></div>';
 }
 function proposalFacts(lines,wide=false){
  return '<dl class="sheet-facts'+(wide?' wide':'')+'">'+lines.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(String(value??"—"))+'</dd></div>').join("")+'</dl>';
@@ -2157,12 +2473,13 @@ function proposalSheet(p,g,details,ids,staff){
    <li>보험대상매출채권은 보험기간 중 발생할 것으로 예상하는 매출채권이며, 이 중 보험에 가입한 금액이 보장 대상입니다.</li>
    <li>보험사고 시 보험금액과 실제 손해금액에 보상률을 곱한 금액 중 작은 금액을 기준으로 보상합니다. 보상 제외 사유 등은 약관을 확인해 주세요.</li>
   </ul></div>
-  ${staff?proposalStrategy(p,g,details,members,{review,choices}):""}
+  ${staff?proposalStrategy(p,g,members,{review,choices}):""}
  </div>`;
 }
 function wireProposal(root,saved=false){
  const box=root.querySelector(".proposal");
  if(!box)return;
+ wireStrategyChart(box);
  const tabs=box.querySelector(".sheet-tabs");
  if(!tabs)return;
  const bar=document.createElement("div");bar.setAttribute("role","tablist");bar.setAttribute("aria-label","제안서 구분");
