@@ -2,6 +2,42 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require
 const w=new JSDOM(fs.readFileSync(process.argv[2]||__dirname+'/static/designer.html','utf8'),{runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};Object.assign(w,{TextEncoder,Blob})}}).window;
 const q=s=>w.document.querySelector(s),qa=s=>[...w.document.querySelectorAll(s)];
 const text=s=>q(s).textContent;
+function checkStrategy(root,out,p){
+ const strategy=root.querySelector('.staff-pane .strategy');
+ assert(!root.querySelector('.client-pane .strategy'));
+ assert.deepEqual([...strategy.querySelectorAll('.st-row h4')].map(h=>h.textContent),
+  ['01설계 목표','02구매자별 배분','03선택권 판단','04설계 결과']);
+ const goal=strategy.querySelector('.st-row p').textContent;
+ const g=out.goal;
+ assert(goal.includes(w.strategyMoney(g.pair==='ar'?g.target:g.premium)));
+ if(g.pair!=='max')assert(goal.includes(g.rate.toFixed(2)+'%'));
+ assert.equal(strategy.querySelector('.st-status').textContent.includes('목표 충족'),w.meets(g,p));
+ const figures=[...strategy.querySelectorAll('.st-figures strong')].map(el=>el.textContent);
+ assert.deepEqual(figures,[w.strategyMoney(p.premium),w.strategyMoney(p.amount),...(g.pair==='max'?[]:[p.rate.toFixed(3)+'%'])]);
+ const bars=[...strategy.querySelectorAll('.st-strip span')];
+ const keys=[...strategy.querySelectorAll('.st-key')];
+ const selected=out.all.filter(b=>p.ids.includes(b.id)).map(b=>({...b,...p.adjustments[b.id]})).sort((a,b)=>b.amountCents-a.amountCents);
+ assert.equal(keys.length,p.ids.length);
+ assert.equal(bars.length,keys.length);
+ let total=0;
+ keys.forEach((key,i)=>{
+  const b=selected[i],share=parseFloat(key.querySelector('b').textContent);
+  assert.equal(key.firstElementChild.textContent,b.name);
+  assert.equal(Number(bars[i].style.getPropertyValue('--weight')),b.amountCents);
+  assert.equal(key.style.getPropertyValue('--swatch'),bars[i].style.getPropertyValue('--swatch'));
+  assert(Math.abs(share-b.amountCents/p.amount)<.1);
+  total+=Math.round(share*10);
+ });
+ assert.equal(total,1000);
+ const detail=strategy.querySelector('.st-detail');
+ keys[0].click();
+ assert(detail.textContent.includes(selected[0].name)&&detail.textContent.includes(w.strategyMoney(selected[0].amountCents/100)));
+ keys[1].click();
+ assert(detail.textContent.includes(selected[1].name));
+ assert.equal(keys[0].getAttribute('aria-expanded'),'false');
+ keys[1].click();
+ assert.equal(detail.textContent,'');
+}
 const setNote=(note,value)=>{note.value=value;note.dispatchEvent(new w.Event('input',{bubbles:true}));};
 try{
  for(const [id,n,cfg] of [['C008',1,{pair:'max',premium:70e6,allowance:50}],['C010',2,{pair:'ar',target:25e8,rate:.4}],['C009',3,{pair:'pr',premium:6e6,allowance:10,rate:.3}]]){
@@ -29,6 +65,7 @@ try{
     assert.equal(Math.round(rows.reduce((s,r)=>s+Number(r.cells[r.cells.length-2].textContent.replaceAll(',',''))*1e6,0)),p.amount);
     assert.equal(text(pane+' .premium-line strong'),p.premium.toLocaleString('ko-KR')+'원');
    }
+   checkStrategy(q('#result'),out,p);
    strategies.add(text('.strategy'));
    if(p.primeOmitted)assert(text('.strategy').includes('우량 구매자'));
    if(p.smallOmitted)assert(text('.strategy').includes('선택권'));
@@ -48,6 +85,7 @@ try{
  const rec=w.makeRecord('테스트','sample');w.eval('currentRecord='+JSON.stringify(rec));w.showSavedStep(4);
  assert(q('#savedPage .staff-pane').hidden);qa('#savedPage .sheet-tabs [role=tab]')[1].click();
  assert(!q('#savedPage .staff-pane').hidden);assert(text('#savedPage .staff-pane').includes('개별 판단 (가상)'));assert(!q('#savedPage img'));
+ checkStrategy(q('#savedPage'),r,r.plans[0]);
  w.go(1);q('[data-exclude]').click();assert(q(sel).disabled&&!q('#next').disabled);
  console.log('PASS gates, saved tabs, exclusions and restored notes');
 }finally{w.close()}
