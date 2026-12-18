@@ -9,7 +9,20 @@
 - 다음 배포에서는 새 이름의 Sites 시크릿과 무작위 32바이트 릴리스 키를 사용한다. worker/index.js와 scripts/seal-release.cjs의 환경변수 이름도 함께 변경한다. 이전 버전으로 돌아갈 수 있게 종전 시크릿을 보존한다. 키는 Base64로 인코딩해 숨김 표준 입력과 Sites 시크릿으로만 전달한다. 접속 비밀번호를 릴리스 키로 사용하지 않는다.
 - 검증된 인계본의 압축 해제 루트를 인자로 node scripts/seal-release.cjs 를 실행한다. 빌드 후 같은 명령에 --verify를 붙여 암호화된 dist의 전체 화면이 일치하는지 확인한다. 현재 워크스페이스의 outputs/dasarang-login/test-auth.cjs로 인증, 저장 및 수정 검사를 실행한다. Worker와 마이그레이션만 배포하며 원천 데이터, 평문 HTML과 비밀값은 저장소에 넣지 않는다.
 
-빌드 및 검증은 bash scripts/build.sh 및 node scripts/validate-artifact.mjs로 진행합니다.
+### GitHub에 병합한 설계 화면으로 배포 준비하기
+
+일반 빌드는 이미 암호화된 Worker를 복사하므로 설계 화면을 변경한 뒤에는 먼저 최신 화면을 암호화해야 한다. 위의 릴리스 키 교체 절차를 마친 후 승인된 커밋의 별도 배포용 복사본에서 `dasarang-private` 디렉터리로 이동해 다음 순서로 실행한다.
+
+```sh
+node scripts/seal-release.cjs --repo
+bash scripts/build.sh
+node scripts/validate-artifact.mjs
+node scripts/seal-release.cjs --repo --verify
+```
+
+`--repo`는 같은 저장소의 `CCIS_v0.22/static/designer.html`을 직접 읽는다. 두 번의 숨김 입력에는 같은 새 릴리스 키를 사용한다. 검증 시 빌드 결과를 복호화해 전체 웹 화면과 대조한다. 설계전략 단락이나 배분 그래프가 빠졌거나 화면이 다르면 중단한다. 배포 키와 임시 산출물은 GitHub에 올리지 않는다.
+
+저장소 루트에서 `node tests/test-auth.cjs "$PWD/dasarang-private"`를 실행하면 임시 키와 메모리 DB로 웹 로그인 후 직원용 설계전략, 구매자별 배분과 저장안 복원을 검사한다. 검증을 마친 뒤 기존 Sites 프로젝트에 별도로 배포해야 운영 화면이 바뀐다.
 
 ## 비밀번호 변경 기능을 포함한 업데이트
 
