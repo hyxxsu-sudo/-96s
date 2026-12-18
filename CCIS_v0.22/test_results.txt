@@ -1,0 +1,92 @@
+CCIS v0.22 자체 검수
+
+test_acceptance.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+계약자 F actual [0, 0, 1, 3, 1, 0, 0, 3, 0, 0] target [0, 1, 1, 2, 1, 1, 1, 1, 0, 0] match False
+계약자 N actual [0, 0, 1, 0, 1, 0, 0, 0, 0, 0] target [0, 1, 0, 1, 0, 0, 0, 0, 0, 0] match False
+구매자 F actual [4, 8, 13, 5, 8, 7, 6, 10, 3, 6] target [2, 4, 7, 12, 14, 12, 8, 5, 4, 2] match False
+구매자 N actual [1, 6, 3, 3, 5, 0, 0, 0, 0, 2] target [2, 3, 3, 3, 2, 2, 1, 1, 1, 2] match False
+PASS: 155 trade links, unique 105 buyers, role/type targets, NR and default cases, 16 absolute cap lower bounds
+PASS: 10 delivered contractor JSON files match insurance-data responses
+
+test_api.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: authentication, preview, rejection, import, insurance, list, rating history
+
+test_batch_insurance.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: 10 insurance responses checked for legacy rating and sales parity on every linked buyer; 7.635s -> 0.185s; batch 115 ratings and snapshots 0.059s; rollback; industry HTTP/auth
+
+test_benchmark.py
+PASS: benchmark matching year, publication cutoff, missing financials
+
+test_completeness.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: all required financial fields, reconciliation, import rejection, date guards
+
+test_engine_archive.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: 115 frozen engine comparisons, independent replay, legacy unknown version
+
+test_entities.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: branch and head raw data equality, propagation, distinct four-quarter sales, independent sums, consent combinations, date, revocation, masked exports
+
+test_generation.py
+42 {'TV4': 9, 'TV8': 13, 'TV3': 16, 'TV5': 10, 'NTV3': 4, 'NTV5': 6, 'TV7': 6, 'TV2': 8, 'TV10': 6, 'TV6': 8, 'TV1': 4, 'TV9': 3, 'NTV2': 6, 'NTV4': 3, 'NTV1': 1, 'NTV10': 2, '무등급': 10}
+7 {'TV8': 6, 'TV10': 18, 'TV7': 8, 'TV3': 12, 'TV4': 4, 'NTV10': 3, 'NTV4': 2, 'TV6': 4, 'TV5': 11, 'TV2': 14, 'TV9': 5, 'TV1': 1, 'NTV2': 4, 'NTV5': 7, 'NTV3': 6, '무등급': 10}
+99 {'TV7': 8, 'TV8': 12, 'TV3': 15, 'TV5': 6, 'TV4': 5, 'TV9': 8, 'NTV2': 2, 'NTV4': 5, 'TV10': 5, 'TV1': 9, 'TV2': 9, 'TV6': 6, 'NTV3': 4, 'NTV5': 6, 'NTV10': 3, 'NTV1': 1, 'NTV6': 1, '무등급': 10}
+
+test_industry.py
+PASS: industry matching, population, publication cutoff
+
+test_industry_quality.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: quality coverage, legacy missing, invalid hierarchy, user origin, deleted exclusion, auth, read-only
+
+test_insurance_inputs.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: all linked buyers, all 5 K/O examples, four consent combinations, null and historical values, unfiltered public contractor, grade & data validation
+
+test_ksic.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: 115 firms, 26 assigned codes, hierarchy, API, legacy import, invalid updates, rating regression (prior ZIP when available)
+
+test_list_performance.py
+PASS: identical 115 rows; old 1.863s, new 0.035s (single local run)
+
+test_mutation_security.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: mutation validation, rollback, source preservation, logout, expiry, password rotation
+
+test_registration.py
+PASS: 115 unique formatted identifiers, type codes and checksum, repeated migration, creation, edits, filed sales, export and simulator consistency
+
+test_release.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: 1205 KSIC leaves, 21 sections, hierarchy, source dates, 7-sector BOK edition boundaries, DART, import schema, late loan receipt, archive/config revisions, stale edits, atomic rejection and legacy baseline
+PASS: bootstrap password rotation, restricted session and token invalidation
+PASS: 2024 BOK margin scenario, seed 42 matched 66 statements
+PASS: 2024 BOK margin scenario, seed 7 matched 66 statements
+PASS: 2024 BOK margin scenario, seed 99 matched 66 statements
+
+test_snapshot.py
+<test-venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS: snapshot replay after company edit, model change, regeneration; auth, future date, benchmark HTTP
+
+PASS: 17 Python regression scripts
+
+PASS: TypeScript, production JS trends, built React DOM + HTTP, dual consent reveal/hide and separate branch display.
+PASS: v0.21 DB upgrade preserves prior sales and profiles, restart idempotent.

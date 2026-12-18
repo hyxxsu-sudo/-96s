@@ -1,0 +1,5 @@
+{
+  "extraHead": "<style>@media(max-width:650px){.bar{flex-wrap:wrap}.bar .env{font-size:12px}.bar b{white-space:nowrap}.bar button{margin-left:auto}#view input:not([type=checkbox]),#view textarea,#view select{font-size:16px}#view input[type=file]{max-width:100%;width:100%}.data-actions label{min-width:0;max-width:100%}}</style>",
+  "extraBody": "<script>\naddEventListener(\"pagehide\",()=>{document.body.replaceChildren()});\naddEventListener(\"pageshow\",e=>{if(e.persisted)location.reload()});\n</script>",
+  "lock": "<button type=\"button\" onclick=\"location.replace(location.origin)\" style=\"font:inherit;font-size:14px;color:#155cce;background:#eef5ff;border:0;padding:8px 12px;border-radius:8px;white-space:nowrap\">잠금</button>"
+}

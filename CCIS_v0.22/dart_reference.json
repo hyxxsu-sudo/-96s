@@ -1,0 +1,55 @@
+{
+  "issuer": "삼성전자",
+  "stock_code": "005930",
+  "receipt": "20260310002820",
+  "published": "2026-03-10",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+  "section": "III. 재무에 관한 사항 / 1. 요약재무정보",
+  "unit": "KRW",
+  "filing_unit": "백만원",
+  "basis": "2025년 사업보고서 제출본",
+  "observations": [
+    {
+      "year": 2025,
+      "scope": "연결",
+      "revenue": 333605938000000,
+      "operating_profit": 43601051000000,
+      "assets": 566942110000000
+    },
+    {
+      "year": 2024,
+      "scope": "연결",
+      "revenue": 300870903000000,
+      "operating_profit": 32725961000000,
+      "assets": 514531948000000
+    },
+    {
+      "year": 2023,
+      "scope": "연결",
+      "revenue": 258935494000000,
+      "operating_profit": 6566976000000,
+      "assets": 455905980000000
+    },
+    {
+      "year": 2025,
+      "scope": "별도",
+      "revenue": 238043009000000,
+      "operating_profit": 23603619000000,
+      "assets": 358902051000000
+    },
+    {
+      "year": 2024,
+      "scope": "별도",
+      "revenue": 209052241000000,
+      "operating_profit": 12361034000000,
+      "assets": 324966127000000
+    },
+    {
+      "year": 2023,
+      "scope": "별도",
+      "revenue": 170374090000000,
+      "operating_profit": -11526297000000,
+      "assets": 296857289000000
+    }
+  ]
+}

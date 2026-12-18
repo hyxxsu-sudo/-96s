@@ -1,0 +1,1299 @@
+{
+  "schema_version": "2.1",
+  "currency": "KRW",
+  "dataset_id": "demo-v019-seed42",
+  "contractor": {
+    "company_id": "C001",
+    "rating_type": "TV",
+    "rating_code": "F4",
+    "display_rating": "TV4",
+    "score": 79.8733,
+    "pd_1year": 0.005,
+    "financial_score": 80.4,
+    "credit_score": null,
+    "basic_score": 72.5,
+    "default_flag": false,
+    "reasons": [
+      "여신 미확보"
+    ],
+    "score_details": {
+      "financial": [
+        {
+          "metric": "debt_equity",
+          "value": 0.7834078231130488,
+          "absolute_score": 80,
+          "relative_proxy_score": 80,
+          "weight": 10
+        },
+        {
+          "metric": "equity_assets",
+          "value": 0.5607242421166675,
+          "absolute_score": 80,
+          "relative_proxy_score": 80,
+          "weight": 8
+        },
+        {
+          "metric": "borrowings_assets",
+          "value": 0.23294204853317999,
+          "absolute_score": 60,
+          "relative_proxy_score": 60,
+          "weight": 7
+        },
+        {
+          "metric": "current_ratio",
+          "value": 2.344082453642553,
+          "absolute_score": 100,
+          "relative_proxy_score": 100,
+          "weight": 12
+        },
+        {
+          "metric": "quick_ratio",
+          "value": 1.6408577206762966,
+          "absolute_score": 100,
+          "relative_proxy_score": 80,
+          "weight": 8
+        },
+        {
+          "metric": "operating_margin",
+          "value": 0.10903950347741077,
+          "absolute_score": 80,
+          "relative_proxy_score": 60,
+          "weight": 7
+        },
+        {
+          "metric": "roa",
+          "value": 0.12267458542347101,
+          "absolute_score": 100,
+          "relative_proxy_score": 80,
+          "weight": 5
+        },
+        {
+          "metric": "net_margin",
+          "value": 0.09501341457349469,
+          "absolute_score": 80,
+          "relative_proxy_score": 80,
+          "weight": 3
+        },
+        {
+          "metric": "revenue_growth",
+          "value": 0.05903950388267276,
+          "absolute_score": 60,
+          "relative_proxy_score": 60,
+          "weight": 6
+        },
+        {
+          "metric": "asset_growth",
+          "value": 0.05903950343605402,
+          "absolute_score": 60,
+          "relative_proxy_score": 60,
+          "weight": 4
+        },
+        {
+          "metric": "receivables_turnover",
+          "value": 9.229945273958354,
+          "absolute_score": 80,
+          "relative_proxy_score": 80,
+          "weight": 6
+        },
+        {
+          "metric": "asset_turnover",
+          "value": 1.2911291102855784,
+          "absolute_score": 60,
+          "relative_proxy_score": 60,
+          "weight": 4
+        },
+        {
+          "metric": "interest_coverage",
+          "value": 7.774049075574227,
+          "absolute_score": 80,
+          "relative_proxy_score": 80,
+          "weight": 10
+        },
+        {
+          "metric": "cfo_debt",
+          "value": 0.5340586054760431,
+          "absolute_score": 100,
+          "relative_proxy_score": 80,
+          "weight": 10
+        }
+      ]
+    },
+    "as_of": "2026-12-07",
+    "version": 1
+  },
+  "contractor_profile": {
+    "id": "C001",
+    "name": "한결정밀 (가상)",
+    "ksic": "C",
+    "ksic_code": "26111",
+    "ksic_name": "메모리용 전자집적회로 제조업",
+    "ksic_revision": 11,
+    "corporate_no": null,
+    "resident_birth_prefix": "670929",
+    "head_office_id": null,
+    "business_no": "101-01-00014",
+    "business_no_synthetic": true,
+    "form": "개인",
+    "company_consent": true,
+    "representative_consent": true,
+    "consent_effective_on": "2026-12-07"
+  },
+  "buyers": [
+    {
+      "buyer_id": "B060",
+      "company": "다온기공 (가상)",
+      "ksic": "N",
+      "ksic_code": "74100",
+      "ksic_name": "사업시설 유지ㆍ관리 서비스업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000606",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00603",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 66241661,
+      "rating": {
+        "company_id": "B060",
+        "rating_type": "TV",
+        "rating_code": "F6",
+        "display_rating": "TV6",
+        "score": 58.512,
+        "pd_1year": 0.02,
+        "financial_score": 53.16,
+        "credit_score": 73.5,
+        "basic_score": 58.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 1.3664855891419778,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.4225675425991385,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.3542626244091062,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 1.4575184608658645,
+              "absolute_score": 60,
+              "relative_proxy_score": 80,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 1.020262922714775,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.06243242398272849,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": 0.03941352335835002,
+              "absolute_score": 40,
+              "relative_proxy_score": 60,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": 0.03643087941112712,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": 0.012432424030239364,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": 0.012432424037785106,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 7.1384317148439935,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 1.081871313441638,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 2.401104434807944,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 0.1494365148258474,
+              "absolute_score": 40,
+              "relative_proxy_score": 60,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 60,
+            "utilization": 60,
+            "concentration": 80,
+            "unsecured_mix": 40,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B004",
+      "company": "세온유통 (가상)",
+      "ksic": "N",
+      "ksic_code": "74211",
+      "ksic_name": "건축물 일반 청소업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000127",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00127",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 243055435,
+      "rating": {
+        "company_id": "B004",
+        "rating_type": "TV",
+        "rating_code": "F10",
+        "display_rating": "TV10",
+        "score": 17.633,
+        "pd_1year": 0.35,
+        "financial_score": 12.44,
+        "credit_score": 24.0,
+        "basic_score": 58.5,
+        "default_flag": false,
+        "reasons": [
+          "현재 연체"
+        ],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 6.484709758368871,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.13360571515573746,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.6823608050528743,
+              "absolute_score": 20,
+              "relative_proxy_score": 0,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 0.6331429884489755,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 0.44320009191428283,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": -0.03504867438199784,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": -0.08409949048480614,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": -0.10408627712758081,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": -0.08504867438645869,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": -0.08504867439494879,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 5.054844258842711,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 0.807978657760269,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": -0.5076751362755024,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": -0.023858683257127783,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 0,
+            "balance_change": 40,
+            "utilization": 20,
+            "concentration": 80,
+            "unsecured_mix": 20,
+            "repayment": 20
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B087",
+      "company": "해솔상사 (가상)",
+      "ksic": "M",
+      "ksic_code": "71310",
+      "ksic_name": "광고 대행업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000838",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00831",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 167364609,
+      "rating": {
+        "company_id": "B087",
+        "rating_type": "NTV",
+        "rating_code": "N4",
+        "display_rating": "NTV4",
+        "score": 79.4,
+        "pd_1year": 0.04,
+        "financial_score": null,
+        "credit_score": 79.5,
+        "basic_score": 78.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 80,
+            "utilization": 60,
+            "concentration": 80,
+            "unsecured_mix": 60,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B076",
+      "company": "늘봄가상은행 (가상)",
+      "ksic": "K",
+      "ksic_code": "64121",
+      "ksic_name": "국내은행",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000739",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00734",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 301760649,
+      "rating": {
+        "company_id": "B076",
+        "rating_type": "NTV",
+        "rating_code": "N2",
+        "display_rating": "NTV2",
+        "score": 94.544,
+        "pd_1year": 0.02,
+        "financial_score": null,
+        "credit_score": 96.93772971029921,
+        "basic_score": 73.0,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 100,
+            "utilization": 100,
+            "concentration": 100,
+            "unsecured_mix": 100,
+            "repayment": 79.58486473532811
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B072",
+      "company": "우림개발 (가상)",
+      "ksic": "H",
+      "ksic_code": "52109",
+      "ksic_name": "기타 보관 및 창고업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000705",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00700",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 192258125,
+      "rating": {
+        "company_id": "B072",
+        "rating_type": "NTV",
+        "rating_code": "N4",
+        "display_rating": "NTV4",
+        "score": 73.6,
+        "pd_1year": 0.04,
+        "financial_score": null,
+        "credit_score": 73.5,
+        "basic_score": 74.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 60,
+            "utilization": 60,
+            "concentration": 80,
+            "unsecured_mix": 40,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B101",
+      "company": "온누리산업 동부지점 (가상)",
+      "ksic": "H",
+      "ksic_code": "49302",
+      "ksic_name": "개인 화물자동차 운송업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000284",
+      "resident_birth_prefix": null,
+      "head_office_id": "B023",
+      "business_no": "101-85-00014",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 25313191,
+      "rating": {
+        "company_id": "B101",
+        "rating_type": "TV",
+        "rating_code": "F4",
+        "display_rating": "TV4",
+        "score": 70.71,
+        "pd_1year": 0.005,
+        "financial_score": 67.8,
+        "credit_score": 77.5,
+        "basic_score": 77.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 1.0163910358305739,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.4959355513044566,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.2869719218549435,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 1.8580331104488388,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 1.3006231775026718,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.0871830775310877,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": 0.08065243789644626,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": 0.06813265343490092,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": 0.03718307761744355,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": 0.037183077590919655,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 8.10908604278142,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 1.183756008761756,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 4.576437621067904,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 0.3009452504557844,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 80,
+            "utilization": 60,
+            "concentration": 80,
+            "unsecured_mix": 40,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B105",
+      "company": "가온기술 중앙지점 (가상)",
+      "ksic": "M",
+      "ksic_code": "72129",
+      "ksic_name": "기타 엔지니어링 서비스업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000359",
+      "resident_birth_prefix": null,
+      "head_office_id": "B031",
+      "business_no": "101-85-00052",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 13680830,
+      "rating": {
+        "company_id": "B105",
+        "rating_type": "TV",
+        "rating_code": "F3",
+        "display_rating": "TV3",
+        "score": 86.3914,
+        "pd_1year": 0.0025,
+        "financial_score": 85.44,
+        "credit_score": 88.63353011762622,
+        "basic_score": 88.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 0.6817032509126058,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.5946352303578722,
+              "absolute_score": 80,
+              "relative_proxy_score": 100,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.2066785901109747,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 2.6702049492129407,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 1.8691434646607896,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.12047935486999256,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": 0.147341399228642,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": 0.10870037035248263,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": 0.07047935493177349,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": 0.07047935480796252,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 9.947922106275858,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 1.3554820351656405,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 10.228331202141838,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 0.717592816573542,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 100,
+            "utilization": 80,
+            "concentration": 100,
+            "unsecured_mix": 60,
+            "repayment": 70.89020078417482
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B001",
+      "company": "온누리정밀 (가상)",
+      "ksic": "J",
+      "ksic_code": "58222",
+      "ksic_name": "응용 소프트웨어 개발 및 공급업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000094",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00092",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 115391368,
+      "rating": {
+        "company_id": "B001",
+        "rating_type": "TV",
+        "rating_code": "F7",
+        "display_rating": "TV7",
+        "score": 43.799,
+        "pd_1year": 0.04,
+        "financial_score": 34.32,
+        "credit_score": 66.5,
+        "basic_score": 63.0,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 2.232339193184886,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.30937347234733764,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.470801987362253,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 1.0329124616336498,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 0.7230387232294894,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.024246472593871807,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": -0.014726497469882364,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": -0.015419598738726566,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": -0.02575352723775215,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": -0.025753527103288154,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 6.0676194978721485,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 0.9550506287103654,
+              "absolute_score": 40,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 0.6112647857300042,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 0.03452605902180579,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 40,
+            "utilization": 40,
+            "concentration": 80,
+            "unsecured_mix": 40,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B002",
+      "company": "한결유통 (가상)",
+      "ksic": "H",
+      "ksic_code": "49302",
+      "ksic_name": "개인 화물자동차 운송업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000101",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00108",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 129815290,
+      "rating": {
+        "company_id": "B002",
+        "rating_type": "TV",
+        "rating_code": "F7",
+        "display_rating": "TV7",
+        "score": 44.124,
+        "pd_1year": 0.04,
+        "financial_score": 34.32,
+        "credit_score": 66.5,
+        "basic_score": 69.5,
+        "default_flag": false,
+        "reasons": [],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 2.049218480275813,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.32795288578650694,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.4506145186957809,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 1.090792608283295,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 0.7635548258380325,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.030514226505578095,
+              "absolute_score": 40,
+              "relative_proxy_score": 40,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": -0.0064726415789328326,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": -0.006646875753661033,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": -0.01948577345748359,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": -0.01948577347433056,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 6.215473336654226,
+              "absolute_score": 60,
+              "relative_proxy_score": 60,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 0.9737870570798268,
+              "absolute_score": 40,
+              "relative_proxy_score": 60,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 0.8211335146279612,
+              "absolute_score": 0,
+              "relative_proxy_score": 0,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 0.04717398966610287,
+              "absolute_score": 20,
+              "relative_proxy_score": 20,
+              "weight": 10
+            }
+          ],
+          "credit": {
+            "delinquency": 100,
+            "balance_change": 40,
+            "utilization": 40,
+            "concentration": 80,
+            "unsecured_mix": 40,
+            "repayment": 70.0
+          }
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    },
+    {
+      "buyer_id": "B008",
+      "company": "새빛유통 (가상)",
+      "ksic": "J",
+      "ksic_code": "62010",
+      "ksic_name": "컴퓨터 프로그래밍 서비스업",
+      "ksic_revision": 11,
+      "corporate_no": "110111-0000151",
+      "resident_birth_prefix": null,
+      "head_office_id": null,
+      "business_no": "101-81-00151",
+      "business_no_synthetic": true,
+      "form": "법인",
+      "company_consent": null,
+      "representative_consent": null,
+      "consent_effective_on": null,
+      "is_related_company": false,
+      "annual_sales_vat_included": 144239212,
+      "rating": {
+        "company_id": "B008",
+        "rating_type": "TV",
+        "rating_code": "F3",
+        "display_rating": "TV3",
+        "score": 92.4627,
+        "pd_1year": 0.0025,
+        "financial_score": 92.96,
+        "credit_score": null,
+        "basic_score": 85.5,
+        "default_flag": false,
+        "reasons": [
+          "여신 미확보"
+        ],
+        "score_details": {
+          "financial": [
+            {
+              "metric": "debt_equity",
+              "value": 0.48887795618352825,
+              "absolute_score": 100,
+              "relative_proxy_score": 80,
+              "weight": 10
+            },
+            {
+              "metric": "equity_assets",
+              "value": 0.6716467228538467,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 8
+            },
+            {
+              "metric": "borrowings_assets",
+              "value": 0.15218052397199922,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 7
+            },
+            {
+              "metric": "current_ratio",
+              "value": 3.696584579290211,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 12
+            },
+            {
+              "metric": "quick_ratio",
+              "value": 2.5876092055228552,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 8
+            },
+            {
+              "metric": "operating_margin",
+              "value": 0.14645913541579011,
+              "absolute_score": 80,
+              "relative_proxy_score": 100,
+              "weight": 7
+            },
+            {
+              "metric": "roa",
+              "value": 0.21230004585385256,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 5
+            },
+            {
+              "metric": "net_margin",
+              "value": 0.13889486212368496,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 3
+            },
+            {
+              "metric": "revenue_growth",
+              "value": 0.09645913542627516,
+              "absolute_score": 60,
+              "relative_proxy_score": 80,
+              "weight": 6
+            },
+            {
+              "metric": "asset_growth",
+              "value": 0.0964591354343225,
+              "absolute_score": 60,
+              "relative_proxy_score": 80,
+              "weight": 4
+            },
+            {
+              "metric": "receivables_turnover",
+              "value": 12.044406654756978,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 6
+            },
+            {
+              "metric": "asset_turnover",
+              "value": 1.5284945937366696,
+              "absolute_score": 80,
+              "relative_proxy_score": 80,
+              "weight": 4
+            },
+            {
+              "metric": "interest_coverage",
+              "value": 19.361957158349863,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 10
+            },
+            {
+              "metric": "cfo_debt",
+              "value": 1.417838275873757,
+              "absolute_score": 100,
+              "relative_proxy_score": 100,
+              "weight": 10
+            }
+          ]
+        },
+        "as_of": "2026-12-07",
+        "version": 1
+      }
+    }
+  ],
+  "as_of": "2026-12-07",
+  "quarters": [
+    [
+      2026,
+      3
+    ],
+    [
+      2026,
+      2
+    ],
+    [
+      2026,
+      1
+    ],
+    [
+      2025,
+      4
+    ]
+  ],
+  "complete_four_quarters": true
+}

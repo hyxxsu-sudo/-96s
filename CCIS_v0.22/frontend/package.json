@@ -1,0 +1,20 @@
+{
+  "name": "ccis-web",
+  "private": true,
+  "version": "0.22.0",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/main.tsx --bundle --minify --legal-comments=eof --outfile=../static/app.js"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

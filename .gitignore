@@ -221,3 +221,43 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CCIS and Dasarang project files
+# Keep unrelated workspace folders out of the repository.
+/*
+!/.gitignore
+!/README.md
+!/CCIS_v0.22/
+!/dasarang-private/
+!/tests/
+!/.github/
+
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.pytest_cache/
+.env*
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+*.db*
+*.sqlite*
+*.zip
+*.tar*
+*.log
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+*.hwp
+*.hwpx
+*.bak
+*.secret
+*.secrets

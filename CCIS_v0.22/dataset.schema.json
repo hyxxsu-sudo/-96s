@@ -1,0 +1,944 @@
+{
+  "$defs": {
+    "Company": {
+      "additionalProperties": true,
+      "properties": {
+        "corporate_no": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corporate No"
+        },
+        "head_office_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head Office Id"
+        },
+        "business_no": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business No"
+        },
+        "business_no_synthetic": {
+          "default": false,
+          "title": "Business No Synthetic",
+          "type": "boolean"
+        },
+        "consent_history": {
+          "items": {
+            "$ref": "#/$defs/Consent"
+          },
+          "title": "Consent History",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "industry": {
+          "title": "Industry",
+          "type": "string"
+        },
+        "size": {
+          "title": "Size",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "계약자",
+            "구매자"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "default": {
+          "type": "boolean",
+          "title": "Default"
+        },
+        "deleted": {
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "created": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Created",
+          "type": "string"
+        },
+        "financials": {
+          "items": {
+            "$ref": "#/$defs/Financial"
+          },
+          "title": "Financials",
+          "type": "array"
+        },
+        "loans": {
+          "items": {
+            "$ref": "#/$defs/Exposure"
+          },
+          "title": "Loans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "industry",
+        "size",
+        "role",
+        "default",
+        "deleted",
+        "created",
+        "financials",
+        "loans"
+      ],
+      "title": "Company",
+      "type": "object"
+    },
+    "Consent": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_on": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Effective On",
+          "type": "string"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Company"
+        },
+        "representative": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Representative"
+        }
+      },
+      "required": [
+        "effective_on",
+        "company",
+        "representative"
+      ],
+      "title": "Consent",
+      "type": "object"
+    },
+    "Exposure": {
+      "additionalProperties": true,
+      "properties": {
+        "month": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Month",
+          "type": "string"
+        },
+        "bank": {
+          "minLength": 1,
+          "title": "Bank",
+          "type": "string"
+        },
+        "balance": {
+          "minimum": 0,
+          "title": "Balance",
+          "type": "integer"
+        },
+        "limit": {
+          "minimum": 0,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "overdue": {
+          "minimum": 0,
+          "title": "Overdue",
+          "type": "integer"
+        },
+        "days": {
+          "minimum": 0,
+          "title": "Days",
+          "type": "integer"
+        },
+        "secured": {
+          "minimum": 0,
+          "title": "Secured",
+          "type": "integer"
+        },
+        "unsecured": {
+          "minimum": 0,
+          "title": "Unsecured",
+          "type": "integer"
+        },
+        "guaranteed": {
+          "minimum": 0,
+          "title": "Guaranteed",
+          "type": "integer"
+        },
+        "new_loan": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Loan"
+        },
+        "repayment": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repayment"
+        },
+        "opening_balance": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opening Balance"
+        }
+      },
+      "required": [
+        "month",
+        "bank",
+        "balance",
+        "limit",
+        "overdue",
+        "days",
+        "secured",
+        "unsecured",
+        "guaranteed"
+      ],
+      "title": "Exposure",
+      "type": "object"
+    },
+    "Financial": {
+      "additionalProperties": true,
+      "properties": {
+        "year": {
+          "maximum": 9999,
+          "minimum": 1,
+          "title": "Year",
+          "type": "integer"
+        },
+        "available": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Available",
+          "type": "string"
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assets"
+        },
+        "liabilities": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Liabilities"
+        },
+        "equity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equity"
+        },
+        "current_assets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Assets"
+        },
+        "current_liabilities": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Liabilities"
+        },
+        "cash": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cash"
+        },
+        "short_term_investments": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short Term Investments"
+        },
+        "receivables": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Receivables"
+        },
+        "inventory": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inventory"
+        },
+        "other_current_assets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Current Assets"
+        },
+        "ppe": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ppe"
+        },
+        "intangibles": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intangibles"
+        },
+        "investments": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Investments"
+        },
+        "other_noncurrent_assets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Noncurrent Assets"
+        },
+        "accounts_payable": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accounts Payable"
+        },
+        "short_term_debt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short Term Debt"
+        },
+        "current_portion_long_debt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Portion Long Debt"
+        },
+        "other_current_liabilities": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Current Liabilities"
+        },
+        "long_term_debt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Long Term Debt"
+        },
+        "bonds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bonds"
+        },
+        "other_noncurrent_liabilities": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Noncurrent Liabilities"
+        },
+        "capital": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital"
+        },
+        "capital_surplus": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital Surplus"
+        },
+        "retained_earnings": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained Earnings"
+        },
+        "other_equity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Equity"
+        },
+        "borrowings": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Borrowings"
+        },
+        "revenue": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue"
+        },
+        "cost_of_sales": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Of Sales"
+        },
+        "gross_profit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gross Profit"
+        },
+        "sga": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sga"
+        },
+        "operating_profit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating Profit"
+        },
+        "interest_income": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interest Income"
+        },
+        "interest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interest"
+        },
+        "other_nonoperating": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Nonoperating"
+        },
+        "pretax_income": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pretax Income"
+        },
+        "tax": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tax"
+        },
+        "net_income": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net Income"
+        },
+        "cfo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cfo"
+        },
+        "cfi": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cfi"
+        },
+        "cff": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cff"
+        },
+        "opening_cash": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opening Cash"
+        },
+        "closing_cash": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Closing Cash"
+        },
+        "cash_change": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cash Change"
+        }
+      },
+      "required": [
+        "year",
+        "available"
+      ],
+      "title": "Financial",
+      "type": "object"
+    },
+    "Sale": {
+      "additionalProperties": true,
+      "properties": {
+        "contractor": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Contractor",
+          "type": "string"
+        },
+        "buyer": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Buyer",
+          "type": "string"
+        },
+        "year": {
+          "maximum": 9999,
+          "minimum": 1,
+          "title": "Year",
+          "type": "integer"
+        },
+        "quarter": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Quarter",
+          "type": "integer"
+        },
+        "filed": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Filed",
+          "type": "string"
+        },
+        "supply": {
+          "minimum": 0,
+          "title": "Supply",
+          "type": "integer"
+        },
+        "vat": {
+          "minimum": 0,
+          "title": "Vat",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contractor",
+        "buyer",
+        "year",
+        "quarter",
+        "filed",
+        "supply",
+        "vat",
+        "total",
+        "count"
+      ],
+      "title": "Sale",
+      "type": "object"
+    },
+    "TradeLink": {
+      "additionalProperties": true,
+      "properties": {
+        "contractor": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Contractor",
+          "type": "string"
+        },
+        "buyer": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Buyer",
+          "type": "string"
+        },
+        "is_related_company": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Related Company"
+        }
+      },
+      "required": [
+        "contractor",
+        "buyer"
+      ],
+      "title": "TradeLink",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "as_of": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "companies": {
+      "items": {
+        "$ref": "#/$defs/Company"
+      },
+      "title": "Companies",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/TradeLink"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "sales": {
+      "items": {
+        "$ref": "#/$defs/Sale"
+      },
+      "title": "Sales",
+      "type": "array"
+    }
+  },
+  "required": [
+    "seed",
+    "as_of",
+    "companies",
+    "links",
+    "sales"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

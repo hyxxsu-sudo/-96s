@@ -1,0 +1,412 @@
+{
+  "2024": {
+    "published": "2025-10-29",
+    "unit": "percent",
+    "ksic_revision": 11,
+    "source": "https://www.bok.or.kr/portal/bbs/P0000599/view.do?menuNo=200455&nttId=10094232",
+    "sha256": "83e0264917171b8230e370bcf1552a2410066f4a6d1dc01295390e3c11d4d77c",
+    "sections": {
+      "C": {
+        "pdf_page": 778,
+        "values": {
+          "revenue_growth": [
+            -20.1,
+            0.0,
+            23.3
+          ],
+          "asset_growth": [
+            -5.8,
+            2.8,
+            16.9
+          ],
+          "ppe_growth": [
+            -15.1,
+            -0.9,
+            3.5
+          ],
+          "operating_margin": [
+            -2.5,
+            3.8,
+            8.7
+          ],
+          "net_margin": [
+            -1.8,
+            2.5,
+            6.9
+          ],
+          "interest_coverage": [
+            -168.3,
+            203.4,
+            1736.2
+          ],
+          "debt_equity": [
+            48.0,
+            140.7,
+            385.3
+          ],
+          "borrowings_assets": [
+            6.0,
+            34.3,
+            58.0
+          ]
+        }
+      },
+      "F": {
+        "pdf_page": 805,
+        "values": {
+          "revenue_growth": [
+            -33.7,
+            0.6,
+            50.6
+          ],
+          "asset_growth": [
+            -6.7,
+            3.6,
+            18.5
+          ],
+          "ppe_growth": [
+            -34.0,
+            -2.6,
+            2.2
+          ],
+          "operating_margin": [
+            -2.8,
+            2.8,
+            7.8
+          ],
+          "net_margin": [
+            -1.1,
+            2.8,
+            7.5
+          ],
+          "interest_coverage": [
+            -647.8,
+            826.7,
+            22331.4
+          ],
+          "debt_equity": [
+            13.0,
+            30.1,
+            78.2
+          ],
+          "borrowings_assets": [
+            0.0,
+            7.1,
+            20.3
+          ]
+        }
+      },
+      "G": {
+        "pdf_page": 808,
+        "values": {
+          "revenue_growth": [
+            -23.4,
+            -2.1,
+            24.0
+          ],
+          "asset_growth": [
+            -9.9,
+            2.3,
+            20.0
+          ],
+          "ppe_growth": [
+            -27.8,
+            0.0,
+            0.0
+          ],
+          "operating_margin": [
+            -4.8,
+            1.7,
+            5.7
+          ],
+          "net_margin": [
+            -4.2,
+            1.3,
+            4.8
+          ],
+          "interest_coverage": [
+            -1623.7,
+            274.6,
+            null
+          ],
+          "debt_equity": [
+            35.8,
+            134.0,
+            690.0
+          ],
+          "borrowings_assets": [
+            0.0,
+            20.4,
+            54.3
+          ]
+        }
+      },
+      "H": {
+        "pdf_page": 810,
+        "values": {
+          "revenue_growth": [
+            -10.2,
+            2.5,
+            19.6
+          ],
+          "asset_growth": [
+            -6.2,
+            3.2,
+            17.7
+          ],
+          "ppe_growth": [
+            -25.5,
+            0.0,
+            3.3
+          ],
+          "operating_margin": [
+            -3.0,
+            1.8,
+            7.1
+          ],
+          "net_margin": [
+            -1.4,
+            1.9,
+            7.0
+          ],
+          "interest_coverage": [
+            -1165.7,
+            296.7,
+            null
+          ],
+          "debt_equity": [
+            23.7,
+            93.8,
+            383.3
+          ],
+          "borrowings_assets": [
+            0.0,
+            8.8,
+            40.4
+          ]
+        }
+      },
+      "J": {
+        "pdf_page": 815,
+        "values": {
+          "revenue_growth": [
+            -30.4,
+            -0.2,
+            38.3
+          ],
+          "asset_growth": [
+            -15.1,
+            1.8,
+            26.9
+          ],
+          "ppe_growth": [
+            -28.9,
+            0.0,
+            0.0
+          ],
+          "operating_margin": [
+            -34.1,
+            0.4,
+            9.3
+          ],
+          "net_margin": [
+            -29.9,
+            0.6,
+            8.9
+          ],
+          "interest_coverage": [
+            -6038831.9,
+            41.1,
+            54416.0
+          ],
+          "debt_equity": [
+            30.1,
+            160.0,
+            null
+          ],
+          "borrowings_assets": [
+            0.0,
+            24.6,
+            71.6
+          ]
+        }
+      },
+      "M": {
+        "pdf_page": 819,
+        "values": {
+          "revenue_growth": [
+            -28.2,
+            0.8,
+            40.1
+          ],
+          "asset_growth": [
+            -12.5,
+            2.8,
+            27.6
+          ],
+          "ppe_growth": [
+            -29.3,
+            0.0,
+            0.0
+          ],
+          "operating_margin": [
+            -19.3,
+            2.0,
+            13.1
+          ],
+          "net_margin": [
+            -17.4,
+            1.8,
+            12.1
+          ],
+          "interest_coverage": [
+            null,
+            177.8,
+            null
+          ],
+          "debt_equity": [
+            22.2,
+            104.5,
+            4790.3
+          ],
+          "borrowings_assets": [
+            0.0,
+            12.1,
+            60.0
+          ]
+        }
+      },
+      "N": {
+        "pdf_page": 821,
+        "values": {
+          "revenue_growth": [
+            -19.6,
+            3.6,
+            39.4
+          ],
+          "asset_growth": [
+            -12.4,
+            2.5,
+            24.5
+          ],
+          "ppe_growth": [
+            -25.8,
+            0.0,
+            0.0
+          ],
+          "operating_margin": [
+            -12.2,
+            0.9,
+            7.7
+          ],
+          "net_margin": [
+            -9.9,
+            1.2,
+            7.2
+          ],
+          "interest_coverage": [
+            null,
+            158.5,
+            null
+          ],
+          "debt_equity": [
+            32.2,
+            145.5,
+            null
+          ],
+          "borrowings_assets": [
+            0.0,
+            10.9,
+            55.7
+          ]
+        }
+      }
+    }
+  },
+  "2025": {
+    "published": "2026-10-21",
+    "unit": "percent",
+    "ksic_revision": 11,
+    "source": "https://www.bok.or.kr/portal/bbs/P0000599/view.do?menuNo=200455&nttId=11065774",
+    "sha256": "8e365f5579c5f25534c95dd634e2cc2a043ee15d097e738e920aecbc32e392c0",
+    "sections": {
+      "C": {
+        "pdf_page": 9,
+        "divisions": "10-34",
+        "values": {
+          "revenue_growth": 2.41,
+          "asset_growth": 7.56,
+          "operating_margin": 6.26,
+          "debt_equity": 74.4,
+          "borrowings_assets": 22.04
+        }
+      },
+      "F": {
+        "pdf_page": 224,
+        "divisions": "41-42",
+        "values": {
+          "revenue_growth": -7.59,
+          "asset_growth": 6.44,
+          "operating_margin": 2.9,
+          "debt_equity": 106.63,
+          "borrowings_assets": 24.52
+        }
+      },
+      "G": {
+        "pdf_page": 241,
+        "divisions": "45-47",
+        "values": {
+          "revenue_growth": 5.41,
+          "asset_growth": 6.1,
+          "operating_margin": 2.88,
+          "debt_equity": 114.14,
+          "borrowings_assets": 25.48
+        }
+      },
+      "H": {
+        "pdf_page": 257,
+        "divisions": "49-52",
+        "values": {
+          "revenue_growth": 2.56,
+          "asset_growth": 5.68,
+          "operating_margin": 5.36,
+          "debt_equity": 136.47,
+          "borrowings_assets": 32.6
+        }
+      },
+      "J": {
+        "pdf_page": 278,
+        "divisions": "58-63",
+        "values": {
+          "revenue_growth": 5.61,
+          "asset_growth": 6.2,
+          "operating_margin": 5.32,
+          "debt_equity": 86.6,
+          "borrowings_assets": 20.22
+        }
+      },
+      "M": {
+        "pdf_page": 298,
+        "divisions": "71-73",
+        "values": {
+          "revenue_growth": 8.92,
+          "asset_growth": 13.17,
+          "operating_margin": 4.31,
+          "debt_equity": 131.8,
+          "borrowings_assets": 31.77
+        }
+      },
+      "N": {
+        "pdf_page": 310,
+        "divisions": "74-76",
+        "values": {
+          "revenue_growth": 4.99,
+          "asset_growth": 8.76,
+          "operating_margin": 3.76,
+          "debt_equity": 164.27,
+          "borrowings_assets": 37.17
+        }
+      }
+    }
+  }
+}
