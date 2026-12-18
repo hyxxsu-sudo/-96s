@@ -386,9 +386,383 @@ header{background:#fff;color:var(--text);border-bottom:1px solid var(--line)}.ba
 @media screen and (max-width:840px){.sheet{padding:1px 12px 16px}.sheet-facts:not(.wide)>div:last-child:nth-child(odd){grid-template-columns:36% 1fr}}
 @media print{.sheet{padding:0;margin:0;border:none}.sheet-facts:not(.wide)>div:last-child:nth-child(odd){grid-template-columns:32mm 1fr}.sheet .policy-grid td:nth-child(2),.sheet .policy-grid th:nth-child(2){padding-right:1mm}}
 
+</style><style id="studio-b">
+
+/* 설계 스튜디오 B · 업무 화면 */
+:root{--blue:#005fa5;--soft:#eaf5ff;--line:#d5e2ed;--text:#123052;--body:#526981;--bg:#edf3f8;--lime:#8dc63f;--rail:#092f55}
+body.review-page{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.028em;font-variant-numeric:tabular-nums;color:var(--text)}
+.review-page [hidden]{display:none!important}
+.review-page :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid #149add;outline-offset:2px}
+.review-page .bar{max-width:1550px;padding:13px 26px;display:flex;align-items:center;gap:10px;min-height:62px}
+.bar .mark{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:12px 12px 12px 3px}
+.mark:before{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border:2px solid white;border-radius:50%;background:var(--lime)}
+.bar .sub,.bar .env{color:#536c83}
+.bar .sub{font-size:15px}.bar .env{font-size:13px;order:2;margin-left:auto}
+.bar #library{order:3;background:white;color:#385775;border:1px solid #c3d4e4;padding:8px 12px;font-size:14px}
+.bar button:not(#library){order:4}
+.review-main#studio{max-width:1550px;padding:0;display:grid;grid-template-columns:218px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;min-height:calc(100vh - 64px);margin:auto}
+#rail{grid-row:1/3;align-self:stretch;background:var(--rail);padding:26px 15px;color:white}
+.rail-info{display:grid;gap:5px;padding:0 10px}
+.rail-info strong{font-size:21px;overflow-wrap:anywhere}.rail-info small{font-size:11px;letter-spacing:.12em;font-weight:700;color:#a7c3dd}.rail-info span{color:#c2dbef;font-size:13px}
+#studio #nav{position:sticky;top:12px;display:grid;grid-template-columns:1fr;margin:24px 0;gap:8px;background:var(--rail);z-index:1}
+#nav button,#nav button.done,#nav button.pending{display:flex;flex-direction:row;justify-content:flex-start;gap:12px;align-items:center;min-width:0;padding:11px 12px;border-radius:9px;font-size:14px;background:none;color:#d5e5f5;border:0}
+#nav button span{flex:none;width:29px;height:29px;display:grid;place-items:center;font-size:13px;color:#e4f3ff;background:#23476a;border-radius:7px}
+#nav button.done span{color:#bbef77;background:#23476a}
+#nav button:disabled{color:#a4b8cf}#nav button.on{color:white;background:var(--blue);box-shadow:inset 4px 0 var(--lime)}
+#nav button.on span{background:white;color:var(--blue)}
+#nav button:not(:disabled):not(.on):hover{color:white;background:#1b466c}
+#view,#view[data-stage]{grid-column:2;min-width:0;width:100%;max-width:none;padding:26px 3.5% 0;margin:0}
+#view>h1{font-size:25px;margin:0 0 19px;line-height:1.38;color:var(--text)}
+#view .context{display:none}
+#view>section:not(#result),#view>.drawer,.studio-box{margin:0 0 15px;padding:20px;background:white;border-radius:11px;border:1px solid var(--line);box-shadow:none;min-width:0}
+#view>.drawer{padding:15px 19px}
+#view .filePanel{background:transparent;border:none;padding:6px 2px;margin:10px 0;color:var(--body);font-size:14px}
+#view button,#actions button,#view a{font-family:inherit;letter-spacing:inherit}
+#actions.actions{grid-column:2;max-width:none;width:auto;margin:10px 3.5% 28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;background:#fff;border-radius:12px;padding:14px;position:sticky;bottom:10px;z-index:6;box-shadow:0 4px 13px #10325109}
+#actions button{min-height:48px;padding:10px 23px;border-radius:10px;font-size:15px;font-weight:650}
+#actions button.alt{margin:0;background:white;border:1px solid #c5d6e4;color:#304e6c}
+#actions .alt:first-child{margin-right:auto}
+#actions #next{min-width:178px}
+#view label,.firmsearch label,#view section h2{color:var(--text)}
+#view :is(input:not([type=checkbox]),select,textarea){border-color:#bfd1df;border-radius:9px;background-color:white;color:var(--text)}
+#view input:disabled{background:#eff3f7}
+#view .selectors{display:grid;grid-template-columns:minmax(215px,1fr) minmax(300px,1.25fr) 174px;gap:19px}
+#view .selectors label{min-width:0;display:block;font-size:14px;font-weight:650}
+#view .selectors select,#view .selectors input,#view .selectors .querybox{font-size:15px;height:48px;border-radius:9px;margin-top:8px;min-width:0}
+#view .selectors select{font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+#view .firmsearch{position:relative;min-width:0}
+.querybox{display:flex;gap:7px;align-items:center;border:1px solid #bfd1df;padding:0 11px;color:#5b748d}
+.querybox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+#view input#firm-query{padding:0;margin:0;border:0;outline:0;flex:1;height:100%;font-weight:400}
+#firm-query::placeholder{font-size:14px;color:#607688}
+#firm-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:white;border:1px solid #cbd9e5;border-radius:12px;z-index:12;box-shadow:0 12px 36px #052d521c;max-height:285px;overflow:auto;padding:5px}
+#firm-list>div{padding:12px 10px;cursor:pointer;border-radius:7px;font-size:14px}
+#firm-list small{display:block;margin-top:4px;font-size:13px}
+#firm-list>div:hover,#firm-list>[aria-selected=true]{background:#ecf6ff;color:#005a9d}
+#view>section.selection{background:none;border:0;padding:0}
+.selection :is(.selectors,.firm,.firmfacts){background:white;border:1px solid var(--line);border-radius:11px;padding:22px;margin:0 0 15px}
+.selection .firm{border-left:5px solid var(--blue);padding:24px}
+.firm>div:first-child{min-width:0}
+.firm>div:last-child strong{font-size:29px;color:var(--blue)}
+.firm .firm-no{color:#546c81;display:flex;gap:5px 18px;flex-wrap:wrap;font-size:14px}
+#view .case-tags{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin:2px 5px}
+#view .badge,#view .case-tags span,#view .firm b{border-radius:7px;font-weight:650;font-size:12px;padding:4px 9px;background:var(--soft);color:var(--blue);letter-spacing:-.03em}
+#view .case-tags span:not(.short),#view .badge.green{background:#edf8e2;color:#376520}
+#view .case-tags .short{background:#eff3f7;color:#54687c}
+.firmfacts>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.firmfacts dd{font-size:clamp(16px,1.45vw,20px);overflow-wrap:anywhere}
+#view .hint{font-size:13px}
+/* 심사표 */
+#view>section.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:12px;border:0;background:transparent}
+#view .metric{border:1px solid var(--line);border-radius:10px;background:white;padding:17px;color:var(--body);font-size:14px;min-width:0}
+#view .metric strong{font-size:clamp(16px,1.5vw,21px);color:var(--text);display:block;overflow-wrap:anywhere}
+#view .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#view .sectionhead label{display:flex;align-items:center;gap:10px;font-size:14px}
+#view .sectionhead input{width:min(275px,48vw);padding:11px 12px}
+#view .segments{display:inline-flex;background:#ebf1f7;border-radius:10px;padding:4px;gap:3px}
+#view .segments button{background:transparent;color:#465e77;padding:8px 13px;border-radius:7px;min-height:36px;font-size:14px;border:0;white-space:nowrap}
+#view .segments button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #16375419}
+#view .meta{font-size:13px;margin:12px 0;color:var(--body)}
+#view .screening{min-width:100%;font-size:14px}
+#view .screening td{padding:9px 11px;background:white;color:var(--text);font-size:14px}
+#view .screening .decision{min-width:94px}
+#view .screening .decision label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#view .screening .exclude-note:disabled{display:none}
+#view .screening .exclude-note,#view .screening .legal-note{width:200px;max-width:100%;margin-top:6px}
+#view .screening td:first-child{min-width:168px}
+.screening td.good strong,.screening td.warn strong{font-size:13px;padding:4px 9px;border-radius:7px;background:#edf8e2;color:#376520}
+.screening td.warn strong{background:#eff3f7;color:#53677b}
+#view .screening th{background:#f4f7fa}
+#view .scroll:has(.screening){max-height:520px}
+#view .grid-tools{gap:7px}
+#view .grid-tools button{font-size:13px;border-radius:7px;padding:7px 11px}
+/* 설계 목적 */
+#view .purpose-mobile{display:none}
+#view .purposes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+#view .purpose-card{padding:23px;gap:13px;min-width:0;min-height:340px;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 7px #12395c06}
+#view .purpose-card:has(button[aria-pressed=true]){border-color:#006db7;background:#f3f9ff;box-shadow:inset 0 0 0 1px #006db7}
+#view .purpose-card:hover{border-color:#006db7}
+#view .purposes button[data-design]{flex:1;min-width:0;gap:10px;line-height:1.55;padding:0;align-items:flex-start;text-align:left}
+#view .purposes button[data-design]:after{content:"";position:absolute;top:22px;right:21px;width:22px;height:22px;background:white;border:1px solid #b9cddf;border-radius:50%;box-sizing:border-box}
+#view .purposes button[aria-pressed=true]:after{content:"✓";color:white;background:var(--blue);border-color:var(--blue);font-size:14px;line-height:20px;text-align:center}
+#view .symbol{height:54px;width:54px;display:grid;place-items:center;background:var(--soft);color:var(--blue);border-radius:15px;margin-bottom:9px}
+#view .symbol svg{width:29px;height:29px}
+#view .purposes [aria-pressed=true] .symbol{background:var(--blue);color:white}
+#view .purpose-label{font-size:12px;color:#53708d;letter-spacing:.06em;font-weight:700}
+#view .purposes b{color:var(--text);font-size:clamp(18px,1.55vw,21px);line-height:1.38;min-height:auto;padding:0;letter-spacing:-.045em}
+#view .purposes [aria-pressed=true] :is(b,.purpose-label){color:var(--blue)}
+#view .purpose-copy{font-size:14px;line-height:1.7;color:var(--body);font-weight:450}
+#view .purpose-aside{position:absolute;bottom:86px;left:22px;right:20px;font-size:11px;line-height:1.2}
+#view .purposes small{font-size:13px;color:#556b81}
+#view .purposes small strong{font-size:14px;margin-top:4px}
+#view .purpose-card:has(.purpose-aside) .purpose-copy{margin-bottom:31px}
+/* 조건 및 신청서 */
+#view :is(.goal-panel,#request-panel) h2{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:19px;margin:0 0 18px}
+#conditions .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+#conditions .goals:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#conditions .goals label{min-width:0}
+#conditions .goals input{font-size:19px;font-weight:700;margin-top:6px;padding:11px 13px;min-height:48px}
+#view .summaryval{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:10px;padding:11px 18px;color:var(--blue);font-size:14px;overflow-wrap:anywhere}
+#reference-value{font-size:18px;color:inherit}
+#view .priority{gap:16px 22px;align-items:center;padding-top:16px}
+#view .priority legend{font-size:15px;font-weight:650}
+#view .priority label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+#view .priority label:has(#count-unlimited),#view .priority label:has(#max-buyers:disabled){display:none}
+#view .priority #max-buyers{max-width:85px}
+#view #run-feedback:empty{display:none}
+.request-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+#view #request-panel .request-heading h2{margin:0}
+#view .request-heading button.lookup{display:inline-flex;align-items:center;padding:5px;gap:6px;background:white;border:0;color:#45617c;min-height:35px;font-size:14px}
+#request-lookup{margin-bottom:16px}#request-lookup .scroll{max-height:234px}#lookup-query{padding:10px;width:min(100%,350px)}
+.request-actions{display:grid;grid-template-columns:1fr 1.28fr;gap:14px}
+.template-tile{padding:20px;background:#f6f9fc;border:1px solid #e3ebf4;display:flex;align-items:flex-start;gap:16px;border-radius:13px;min-width:0}
+.template-tile>div{display:grid;gap:4px}
+.template-tile b{font-size:12px;letter-spacing:.08em;color:var(--blue)}
+.template-tile strong{font-size:16px}
+.template-tile .excel-symbol,.template-tile .cloud-symbol{display:grid;place-items:center;flex:none;border-radius:12px;font-weight:800;background:white;color:var(--blue);margin-top:5px;width:44px;height:46px}
+.template-tile .excel-symbol{background:#097849;color:white;border:5px solid #daf0e4;font-size:21px}
+.cloud-symbol svg{width:28px;height:28px}
+#request-drop{border:1.5px dashed #87b9df;background:#eff7ff;cursor:pointer}
+#request-drop.dragging,#request-drop:hover{border-color:var(--blue);background:#e3f3ff}
+#view .template-tile :is(a,button){display:inline-flex;justify-self:start;justify-content:center;align-items:center;text-decoration:none;gap:8px;padding:10px 17px;min-height:44px;margin-top:8px;border-radius:10px;font-weight:650;font-size:14px;line-height:1.35}
+#view .template-tile a{border:1px solid #bfd1e2;background:#fff;color:var(--blue)}
+#view .template-tile a:hover{background:#ebf5ff}
+#request-status:not(:empty){margin:15px 0;padding:12px 15px;background:#eff8e9;color:#316020;border-radius:9px;overflow-wrap:anywhere}
+#request-status.error:not(:empty){background:#fff2ec;color:#963619}
+#request-status:empty{display:none}
+
+
+@media screen and (max-width:1180px){
+ #studio .selectors{grid-template-columns:1fr 175px;gap:15px}.firmsearch{grid-area:2/1/3/-1}
+ #studio #view .purposes{gap:12px}#view .purpose-card{padding:16px}#view .purpose-aside{left:16px;right:16px}
+ #studio #view .metric strong{font-size:16px}
+ #conditions .goals:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:1060px){
+ .review-main#studio{grid-template-columns:178px minmax(0,1fr)}#rail{padding:23px 9px}
+ .firmfacts,#studio #view .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .firmfacts>div:nth-child(3){border:none;padding:0}
+ #view .request-actions{grid-template-columns:1fr 1.25fr;gap:11px}
+ .template-tile{padding:15px;gap:10px}
+ #view .purposes b{font-size:17px}
+ #view .purposes .symbol{height:42px;width:42px}
+ #view .purpose-copy{line-height:1.55}
+}
+@media screen and (max-width:900px){
+ .review-main#studio{display:block;min-height:0}#rail{padding:0}#rail .rail-info{display:none}
+ #studio #nav{position:static;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:13px 9px;gap:0}
+ #nav button,#nav button.done,#nav button.pending{flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;padding:0;white-space:nowrap}
+ #nav button.on{background:none;color:#fff;box-shadow:none}#nav button span{border-radius:50%}
+ #nav button.on span{background:#bcf17d;color:#133963}
+ #view,#view[data-stage]{padding:22px 18px 0}
+ #actions.actions{margin:10px 18px 16px}
+ .review-page .bar{gap:7px;padding:13px 16px}
+ #view .context{display:block;line-height:1.5;font-size:13px;color:#506982;font-weight:500}
+ #view>h1{font-size:23px}
+ #view>.drawer,#view>section:not(#result),.selection :is(.firm,.selectors,.firmfacts){padding:17px}
+ #view>section.metrics,#view>section.selection{padding:0}
+}
+@media screen and (max-width:700px){
+ .review-page .bar{padding:12px 14px;gap:6px}.bar .env{width:100%;order:5;font-size:12px}.bar .mark{width:29px;height:29px}.bar .sub{display:none}
+ .review-page .bar #library{font-size:12px;margin-left:auto;padding:7px 8px}
+ .review-page .bar b{font-size:17px}
+ #view,#view[data-stage]{padding:18px 14px 0}
+ #view>.drawer,#view>section:not(#result,.metrics,.selection),.selection :is(.firm,.selectors,.firmfacts){padding:15px}
+ #view .selectors,#conditions .goals,#conditions .goals:has(>:nth-child(4)),#view .request-actions{grid-template-columns:minmax(0,1fr);gap:13px}
+ .firmsearch{grid-area:auto}
+ #view input:not([type=checkbox]),#view select,#view textarea{font-size:16px}
+ #view .selectors input#firm-query{font-size:16px}
+ .firm{flex-wrap:wrap;gap:12px}.firm>div:last-child{text-align:left}
+ #view .firm strong{font-size:21px}.firmfacts>div+div{border:0;padding:0}
+ .selection .firmfacts{gap:16px 8px}.firmfacts dd{font-size:15px}
+ .firm .firm-no{flex-direction:column}
+ #actions.actions{margin:12px 12px 18px;gap:7px;padding:10px;bottom:6px}
+ #actions button,#actions #next{padding:10px 12px;min-width:0;font-size:14px}
+ #actions button:last-child{flex:1}
+ #actions:has(#saveChoice){display:grid;grid-template-columns:auto 1fr}
+ #actions #saveChoice{grid-column:1/-1}
+ #view .sectionhead label{width:100%}#view .sectionhead input{flex:1;min-width:0}
+ #view .segments button{font-size:13px;padding:7px 10px}
+ #view .sectionhead .segments{width:100%}#view .segments button{flex:1}
+ #view .metrics{gap:9px}#view .metrics .metric{padding:11px}#studio #view .metric strong{font-size:15px;white-space:normal}
+ #view .metric span{font-size:12px}
+ #view .purpose-mobile{display:flex}
+ #view .purpose-mobile button[aria-pressed=true]{background:var(--blue);color:white}
+ #studio #view .purposes{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding:2px 1px 10px;gap:12px;margin-top:12px}
+ #view .purpose-card{flex:0 0 88%;max-width:360px;min-height:325px;scroll-snap-align:center;padding:21px}
+ #view .purposes b{font-size:20px}
+ #view .purpose-aside{left:20px;right:20px}
+ #view .priority{gap:11px}#view .priority legend{width:100%}
+ #view .summaryval{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+ #reference-value{font-size:16px;text-align:right}
+ #view .template-tile>div{flex:1}
+ #view .template-tile :is(a,button){width:100%;font-size:14px;padding:10px}
+ .template-tile .excel-symbol,.template-tile .cloud-symbol{width:35px;height:39px}
+ #view #request-panel .request-heading h2{font-size:17px}
+ #view .request-heading button.lookup{padding:0;font-size:13px}
+ .request-heading{gap:5px}
+ /* Preserve the desktop table structure and keep all sort/filter controls reachable. */
+ #view .screening,#view .screening :is(thead,tbody){display:block;width:100%;min-width:0;max-width:none}
+ #view .screening thead tr{display:flex;overflow-x:auto;gap:6px;padding:5px 0 10px}
+ #view .screening thead th{display:flex;flex-direction:column;position:static;flex:none;min-width:0;box-shadow:none;padding:5px;border-radius:7px}
+ #view .screening tbody tr{display:block;background:white;border:1px solid var(--line);border-radius:13px;padding:12px;margin:0 0 12px}
+ #view .screening tbody td{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0;max-width:100%;width:auto;white-space:normal;position:static;box-shadow:none;text-align:right;border:0;padding:7px 0;overflow-wrap:anywhere}
+ #view .screening tbody td:first-child{border-bottom:1px solid var(--line);padding:0 0 10px}
+ #view .screening td:not(:first-child)::before{content:attr(data-label);font-size:13px;color:var(--body);font-weight:500}
+ #view .screening tbody td textarea{width:100%}
+ #view .screening td.num small{width:100%;text-align:right}
+ #view .screening td:nth-child(n+8){font-size:13px}
+}
+@media print{
+ #rail,#actions,#studio>.context,#view>h1,.filePanel{display:none!important}
+ #studio:not([hidden]){display:block;min-height:auto}
+ #studio #view{padding:0;width:100%}
+ #view #result .proposal{border:0;margin:0;padding:0}
+ #result{container-type:normal!important}
+ #result .grid-tools,#result .column-filter{display:none!important}
+ #result .scroll{overflow:visible}
+ #result .policy-grid :is(th,td){padding:4px 3px;font-size:8pt;white-space:normal}
+ #result :is(.sheet-facts dt,.sheet-facts dd,.formula,.cautions li){font-size:8.5pt;padding:4px}
+ #result .sheet h3{font-size:11pt;margin:10px 0 6px}
+}
+
+
+
+/* B안의 5단계. 기존 #result 및 제안서 구조를 유지한다. */
+#result{--sky:#006db7;--deep:#0a3358;--line:#d5e2ed;--ink:#123352;--blue:#005fa5;--green:#396912;min-width:0;max-width:100%;border:0;outline:0;margin:0;padding:0;color:var(--ink);background:none;container:proposal / inline-size}
+#result *{box-sizing:border-box}
+#result .hero{display:block;margin:0 0 16px;position:relative;overflow:hidden;padding:24px 28px 21px;border-radius:16px;background:linear-gradient(115deg,#004b8e,#006ab5 82%,#0079bb);color:#fff}
+#result .herohead,#result .headline,#result .plan-card span,#result .sheet-tabs,#result .sheet-title,#result .premium-line,#result .sheet-sub{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#result .herohead h1{font-size:22px;font-weight:750;line-height:1.3;color:white;margin:0}
+#result .herohead b{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:24px;background:#ffffff22;color:#fff;font-size:13px}
+#result .herohead b:before{content:'';width:8px;height:8px;border-radius:50%;background:#b5ed69}
+#result .headline{display:grid;grid-template-columns:1.32fr .87fr 1fr;gap:0;margin:21px 0 20px}
+#result .headline>div+div{border-left:1px solid #ffffff40;padding-left:clamp(15px,3.2cqw,50px)}
+#result .headline span{font-size:15px;color:#e4f3ff}
+#result .headline strong{display:block;white-space:nowrap;font-size:clamp(22px,3.1cqw,35px);line-height:1.3;font-weight:730;letter-spacing:-.035em;margin-top:4px;color:#fff}
+#result .herofoot{font-size:14px;padding-top:15px;border-top:1px solid #ffffff4a;color:#f0f9ff;line-height:1.65}
+#result .comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 15px}
+#result .plan-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;gap:6px;line-height:1.45;text-align:left;color:var(--ink);background:#fff;font-size:14px;font-weight:450;padding:19px 20px 15px;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 6px #15355304;cursor:pointer;white-space:normal}
+#result .plan-card:hover{filter:none;text-decoration:none;border-color:#6eadd3}
+#result .plan-card[aria-pressed=true]{background:#f3f9ff;border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky)}
+#result .plan-card:after{content:'';position:absolute;right:17px;top:19px;width:20px;height:20px;border:1px solid #bfcfdd;border-radius:50%;background:#fff}
+#result .plan-card[aria-pressed=true]:after{content:'✓';color:white;background:var(--blue);border-color:var(--blue);font-size:14px;line-height:19px;font-weight:700;text-align:center}
+#result .plan-card>b{font-size:16px;font-weight:700;color:var(--ink);padding-right:24px;letter-spacing:-.04em;margin:0 0 7px}
+#result .plan-card small{font-size:13px;margin-top:auto;color:#586f85}
+#result .plan-card strong{font-size:clamp(19px,2.15cqw,24px);margin:-4px 0 7px;line-height:1.4;color:var(--ink);white-space:nowrap}
+#result .plan-card span{width:100%;color:#526880;gap:5px}
+#result .plan-card span b{font-size:15px;font-weight:650;color:var(--ink)}
+#result .plan-card[aria-pressed=true] :is(strong,b:first-child),#result .plan-card[aria-pressed=true]>b{color:var(--blue)}
+#result .plan-card span.delta{display:block;margin:7px 0 0;border-top:1px solid #dce6ef;padding:10px 0 0;font-size:13px;color:#365f80;font-weight:650}
+#result .way,#result .advice,#result .gap-why{margin:0 0 8px;border-radius:11px;background:#fff;border:1px solid var(--line);border-left:4px solid #8dc63f;padding:16px 20px;font-size:14px}
+#result .way h2{margin:0;font-size:17px}
+#result .way p{margin:5px 0 6px;line-height:1.65}
+#result small,#result .formula,#result .cautions li{color:#526b82;font-size:13px}
+#result>small{display:block;padding-left:4px}
+#result .gap-why,#result .advice{border-left-color:#d48329;background:#fffbf4}
+#result .proposal{margin-top:20px;min-width:0;background:white;border:1px solid var(--line);border-radius:15px;padding:20px 24px 26px}
+#result .sheet-tabs{margin:0 0 19px;border-bottom:2px solid var(--blue);padding-bottom:11px;flex-wrap:wrap}
+#result .sheet-tabs [role=tablist]{display:flex;gap:5px;background:#eef3f8;padding:4px;border-radius:10px}
+#result .sheet-tabs button{display:inline-flex;justify-content:center;align-items:center;gap:6px;font-weight:650;min-height:38px;padding:8px 17px;border-radius:8px;font-size:14px;background:transparent;color:#4e647c;border:0}
+#result .sheet-tabs [role=tab]{min-width:91px}
+#result .sheet-tabs [aria-selected=true]{background:var(--blue);color:#fff}
+#result .sheet-tabs button.alt{background:#fff;color:var(--blue);border:1px solid #bed4e6;padding:8px 14px}
+#result .sheet{display:block;overflow:visible;background:white;margin:0;border:0;padding:0}
+#result .sheet-title{margin:24px 0 28px;flex-wrap:wrap}
+#result .sheet-title h2{margin:0;font-size:clamp(18px,2.15cqw,24px);text-align:center;line-height:1.45;letter-spacing:-.04em}
+#result .sheet-title span{display:inline-block;font-size:14px;color:#195585;border:1px solid #5485af;border-radius:5px;padding:3px 12px;font-weight:700;letter-spacing:.12em}
+#result .sheet-sub{flex-wrap:wrap;align-items:baseline;margin:22px 0 10px}
+#result h3{font-size:17px;font-weight:720;margin:22px 0 10px}
+#result .sheet-sub h3{margin:0}
+#result .sheet-facts,#result .trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1.5px solid #6786a5}
+#result .sheet-facts>div,#result .trace>div{display:grid;grid-template-columns:minmax(142px,40%) minmax(0,1fr);border-bottom:1px solid #d5e1eb;break-inside:avoid}
+#result .sheet-facts dt,#result .sheet-facts dd,#result .trace dt,#result .trace dd{align-content:center;margin:0;padding:10px 13px;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+#result dt{background:#f2f6fa;color:#304f6a;font-weight:600}
+#result .sheet-facts.wide,#result .trace{grid-template-columns:1fr}
+#result .sheet-facts.wide>div,#result .trace>div{grid-template-columns:minmax(150px,24%) 1fr}
+#result .scroll{overflow:auto;max-width:100%;border:0;border-radius:0}
+#result table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;border-top:1.5px solid #6987a2}
+#result :is(td,th){padding:10px 9px;text-align:right;border:0;border-bottom:1px solid #dce6ef;position:static;line-height:1.4}
+#result th{background:#eff5fa;color:#36526e;font-weight:650;font-size:13px}
+#result td:nth-child(3){text-align:left;font-weight:600}
+#result .policy-grid th:nth-child(3){text-align:left}
+#result .basis-table .reason{text-align:left;white-space:normal;min-width:185px}
+#result td.num{display:table-cell;height:auto;width:auto;border-radius:0;color:var(--ink);background:transparent;font-weight:500}
+#result tfoot td{border-top:1px solid #58718e;background:#edf6ff;color:#164977;font-weight:700}
+#result .formula{margin:10px 0 15px;line-height:1.65}
+#result .premium-line{justify-content:flex-end;border-radius:9px;background:#eaf5ff;color:#0a518d;font-weight:700;gap:21px;padding:13px 18px}
+#result .premium-line strong{font-size:22px}
+#result .cautions ul{padding-left:21px;margin:0}
+#result .cautions li{line-height:1.65;margin:5px 0}
+#result .strategy h3{color:var(--blue)}
+#result .strategy small{margin-left:6px}
+#result .drawer{border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin-top:14px}
+#result .drawer summary{font-size:15px;font-weight:650;cursor:pointer}
+#result .drawer p{margin-top:10px;font-size:14px;color:#425c74}
+#result .met{color:#34691d}#result .miss{color:#a13b21}
+#result [hidden]{display:none!important}
+@container proposal (max-width:860px){
+#result .comparison{gap:9px}
+#result .plan-card{padding:16px 13px 13px}
+#result .plan-card:after{right:11px;top:15px;width:18px;height:18px}
+#result .plan-card>b{font-size:15px}
+#result .plan-card strong{font-size:17px}
+#result .sheet-facts{grid-template-columns:1fr}
+#result .proposal{padding:16px}
+#result .hero{padding:20px}
+#result .sheet-title{gap:8px}
+#result .sheet-title h2{width:100%;order:3;margin-top:7px}
+}
+@container proposal (max-width:680px){
+#result .hero{padding:18px}
+#result .herohead h1{font-size:19px}#result .herohead b{font-size:12px;padding:5px 9px}
+#result .headline{grid-template-columns:1fr 1.18fr;gap:13px 0;margin:16px 0}
+#result .headline>div:first-child{grid-column:1/-1}
+#result .headline>div:nth-child(2){padding:0;border:0}
+#result .headline>div:nth-child(3){padding-left:13px}
+#result .headline span{font-size:13px}#result .headline strong{font-size:clamp(16px,5.3cqw,22px)}
+#result .headline>div:first-child strong{font-size:clamp(23px,7.2cqw,31px)}
+#result .herofoot{font-size:12px}
+#result .comparison{grid-template-columns:1fr;gap:10px}
+#result .plan-card{display:grid;grid-template-columns:1fr 1.2fr;gap:5px;align-items:center;padding:15px}
+#result .plan-card>b,#result .plan-card span{grid-column:1/-1}
+#result .plan-card>b{margin-bottom:5px;font-size:16px}
+#result .plan-card strong{text-align:right;margin:0;font-size:18px}
+#result .plan-card small{margin:0}
+#result .plan-card span.delta{padding:6px 0 0;margin-top:4px}
+#result .way{padding:14px}
+#result .proposal{padding:12px}
+#result .sheet-tabs{gap:7px;margin-bottom:14px}
+#result .sheet-tabs button,#result .sheet-tabs [role=tab],#result .sheet-tabs button.alt{padding:7px 9px;min-width:0;font-size:13px}
+#result .sheet-facts>div,#result .sheet-facts.wide>div,#result .trace>div{grid-template-columns:36% 1fr}
+#result dt,#result dd,#result .sheet-facts dt,#result .sheet-facts dd,#result .trace dt,#result .trace dd{font-size:13px;padding:8px}
+#result .sheet-title{margin:18px 0}
+#result .premium-line{padding:12px;gap:10px}
+#result .premium-line strong{font-size:18px}
+#result .scroll{background:linear-gradient(to left,#eff5fa,white);scrollbar-width:thin}
+#result .scroll table{background:#fff;font-size:13px}
+#result .sheet-sub{gap:5px}
+#result .drawer{padding:11px}
+#result .drawer summary{font-size:14px}
+}
+
+#result .strategy.st-report{--accent:var(--blue);margin:2em 0 0;font-family:inherit}
+#result .st-report h3{font-size:1.38em}
+#result .st-results{margin:0}
+#result .proposal .grid-tools{margin:6px 0}
+#result .sheet-tabs [role=tab]{color:#405f7c}
+#result .sheet-tabs [aria-selected=true]{color:white;background:var(--blue)}
+#result .policy-grid button.column-sort{font-size:inherit;white-space:nowrap}
+@media print{
+ #result .sheet,#result .proposal{overflow:visible!important}
+ #result .sheet .policy-grid :is(td,th){font-size:8pt;padding:4px 3px;white-space:normal}
+ #result .sheet .st-report{font-size:9pt;break-before:page}
+ #result .hero,#result .comparison,#result .sheet-tabs{display:none!important}
+}
+
 </style></head><body class="review-page">
-<header><div class="bar"><span class="mark" aria-hidden="true">D</span><b>다사랑보험</b><span class="sub">설계 스튜디오</span><button type="button" id="library" onclick="listSaved()" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>저장된 설계안 보기</button><span id="data-source" class="env">CCIS 기업정보</span></div></header>
-<main class="review-main"><nav id="nav" class="review-steps" aria-label="설계 단계"></nav><div id="view"></div><div id="actions" class="actions"></div></main>
+<header><div class="bar"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6L12 2Zm-4 10 3 3 5-6"/></svg></span><b>다사랑보험</b><span class="sub">설계 스튜디오</span><button type="button" id="library" onclick="listSaved()" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>저장된 설계안 보기</button><span id="data-source" class="env">CCIS 기업정보</span></div></header>
+<main class="review-main" id="studio"><aside id="rail"><div class="rail-info" id="rail-company"></div><nav id="nav" class="review-steps" aria-label="설계 단계"></nav><div id="rail-date" class="rail-info"></div></aside><div id="view"></div><div id="actions" class="actions"></div></main>
 <main class="review-main" id="archive" hidden></main>
 <dialog id="confirmPlan" aria-labelledby="saveTitle"><form id="saveForm">
 <h2 id="saveTitle">확정 설계안 저장</h2><p id="saveSummary"></p>
@@ -505,13 +879,16 @@ function setupTables(root) {
     const state=tablePreferences.get(key);
     const body=table.tBodies[0];
     const original=[...body.rows];
-    const search=table.classList.contains("screening")?root.querySelector("#search"):null;
+    const isReview=table.classList.contains("screening");
+    const search=isReview?root.querySelector("#search"):table.closest("#request-lookup")?.querySelector("#lookup-query");
+    let queryText=isReview?companyQuery:"";
     if(search){
       // Keep the active IME and selection on the same input, even while filtering.
       let composing=false;
       const commit=()=>{
-        if(companyQuery===search.value)return;
-        companyQuery=search.value;
+        if(queryText===search.value)return;
+        queryText=search.value;
+        if(isReview)companyQuery=queryText;
         apply();
       };
       search.addEventListener("compositionstart",()=>{composing=true;});
@@ -572,7 +949,7 @@ function setupTables(root) {
         const value=row=>cellValue(row.cells[state.sort]);
         rows.sort((a,b)=>compareValues(value(a),value(b))*(state.desc?-1:1));
       }
-      const query=search?companyQuery.trim().normalize("NFC").toLowerCase():"";
+      const query=search?queryText.trim().normalize("NFC").toLowerCase():"";
       let visible=0;
       for(const row of rows){
         row.hidden=(query!==""&&!row.dataset.search.includes(query))||[...state.filters].some(([i,v])=>cellValue(row.cells[i])!==v);
@@ -647,7 +1024,7 @@ function reviewScreen(){
     <section class="metrics">${metric("설계 연결 거래액 · 4분기",fmt(total))}
     ${metric("적격 / 제외",statuses.map(s=>data.filter(b=>b.state===s).length).join(" / "))}
     ${metric("기준금액",fmt(base()))}${metric("최저보험대상금액 (2%)",fmt(Math.ceil(base()*.02)))}</section>
-    <section><div class="sectionhead"><label>최종 판정 <select onchange="statusFilter=this.value;render()">${options(["전체",...statuses].map(s=>[s,s]),statusFilter)}</select></label>
+    <section><div class="sectionhead"><div class="segments" role="group" aria-label="최종 판정">${["전체",...statuses].map(label=>`<button type="button" aria-pressed="${statusFilter===label}" onclick="statusFilter='${label}';render()">${label} ${label==="전체"?data.length:data.filter(b=>b.state===label).length}</button>`).join("")}</div>
     <label>구매자 검색 <input id="search" placeholder="기업명 · CCIS ID · 사업자번호" value="${esc(companyQuery)}"></label></div>
     <p class="meta">현금거래기업과 업무요령 저촉 기업은 가입에서 제외하며, 현금거래만 기준금액에서 차감합니다. 법적변제의무 종결은 검토의견과 계약자 한도에 반영합니다.</p>
     <div class="scroll"><table class="screening"><thead><tr><th>구매자</th><th>최종 판정</th>
@@ -1709,6 +2086,7 @@ async function uploadRequests(input){
   if(designWorker)return;
   const state=progress(),token=++submitting;
   state.uploadError="";uploading=true;
+  byId("request-status").classList.remove("error");
   byId("request-status").textContent="엑셀 파일을 읽고 있습니다.";
   drawSteps();updateActions();
   try{
@@ -1730,14 +2108,24 @@ async function uploadRequests(input){
 }
 function requestPanel(){
   const buyers=activeRows(),wanted=buyers.filter(b=>b.submission).sort((a,b)=>(a.submission.sequence??Infinity)-(b.submission.sequence??Infinity));
-  return `<details open id="request-panel" class="drawer"><summary>필수 구매자 신청서 · ${wanted.length}곳</summary>${wanted.length?'<button class="alt" onclick="clearRequests()">신청서 삭제</button>':""}
-  
-  <div class="data-actions"><a download="희망 구매자 보장한도 신청서.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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">업체 제출 양식 다운로드 (.xlsx)</a>
-  <label>작성한 양식 업로드 <input id="request-file" ${uploading||designWorker?"disabled":""} type="file" accept=".xlsx" onchange="uploadRequests(this)"></label></div>
-  <p id="request-status" role="status">${uploading?"엑셀 파일을 읽고 있습니다.":esc(progress().uploadError)||(!wanted.length?"":(progress().fileName?esc(progress().fileName)+" · ":"")+"희망 구매자 "+wanted.length+"곳 반영")}</p>
+  const busy=uploading||designWorker;
+  const state=progress();
+  const lookup=buyers.flatMap(b=>[...new Set([b.bizNo,...b.sites.map(site=>site.siteNo)].filter(Boolean))].map(no=>({no,name:b.name+(no===b.bizNo?"":" · 지점")})));
+  return `<section id="request-panel">
+  <div class="request-heading"><h2>필수 구매자 신청서 <span class="badge">${wanted.length?wanted.length+"곳 등록":"선택"}</span></h2>
+   <button type="button" class="lookup" id="request-lookup-toggle" aria-expanded="false" aria-controls="request-lookup">${studioIcon("search")}사업자등록번호 조회</button></div>
+  <div id="request-lookup" hidden><input id="lookup-query" type="search" placeholder="구매자명 또는 사업자등록번호" aria-label="구매자 등록번호 검색"><div class="scroll"><table><thead><tr><th>사업자등록번호</th><th>구매자명</th></tr></thead><tbody>
+   ${lookup.map(({name,no})=>`<tr data-search="${esc([name,no,no.replaceAll("-","")].join(" ").normalize("NFC").toLowerCase())}"><td>${esc(no)}</td><td>${esc(name)}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="request-actions">
+   <div class="template-tile"><span class="excel-symbol" aria-hidden="true">X</span><div><b>01</b><strong>신청서 양식 받기</strong><small>Excel · .xlsx</small><a download="희망 구매자 보장한도 신청서.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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">${studioIcon("down")}양식 다운로드</a></div></div>
+   <div class="template-tile" id="request-drop"><span class="cloud-symbol">${studioIcon("cloud")}</span><div><b>02</b><strong>작성한 신청서 올리기</strong><small>파일을 선택하거나 여기로 끌어 놓으세요.</small>
+    <button type="button" ${busy?"disabled":""}>${studioIcon("up")}${wanted.length?"파일 변경":"파일 선택"}</button></div></div>
+   <input hidden id="request-file" ${busy?"disabled":""} type="file" accept=".xlsx" aria-label="작성한 신청서" onchange="uploadRequests(this)">
+  </div>
+  <p id="request-status" role="status" class="${state.uploadError?"error":""}">${uploading?"엑셀 파일을 읽고 있습니다.":esc(state.uploadError)+(wanted.length?(state.uploadError?" · 기존 파일 유지 · ":"")+esc(state.fileName||"신청서")+" · "+wanted.length+"곳 반영":"")}</p>
+  ${wanted.length?`<button type="button" class="alt" onclick="clearRequests()" ${busy?"disabled":""}>신청서 삭제</button>`:""}
   ${wanted.length?`<div class="scroll"><table><thead><tr><th>순번</th><th>사업자등록번호</th><th>구매자명</th><th>결제기간</th><th>희망 가입보험금액</th><th>역산 가입매출채권</th><th>현재 매출채권 잔액</th></tr></thead><tbody>${wanted.map(b=>`<tr><td>${esc(b.submission.sequence??"—")}</td><td>${esc(b.submission.bizNo||"—")}</td><td>${esc(b.name)}</td><td>${b.submission.days}일</td><td>${b.submission.desiredCover==null?"—":fmt(b.submission.desiredCover)}</td><td>${b.submission.desiredCover==null?"—":fmt(wishCents(b.submission)/100)}</td><td>${fmt(b.submission.balance)}</td></tr>`).join("")}</tbody></table></div>`:""}
-  
-  <details><summary>등록된 사업자등록번호 조회</summary><div class="scroll"><table><thead><tr><th>사업자등록번호</th><th>구매자명</th></tr></thead><tbody>${buyers.map(b=>`<tr><td>${esc(b.bizNo||"—")}</td><td>${esc(b.name)}</td></tr>`).join("")}</tbody></table></div></details></details>`;
+  </section>`;
 }
 
 function activeConfig(){return settings();}
@@ -1768,14 +2156,15 @@ function changePair(pair){
 }
 function goalPanel(){
   const fixed=config.pair!=="ar";
-  return `<section class="goal-panel"><h2>${designs[config.pair]}</h2><p class="meta">${purposeInfo[config.pair][1]}</p>
+  return `<section class="goal-panel"><h2><span class="badge">목적 ${Object.keys(purposeCards).indexOf(config.pair)+1}</span> ${purposeCards[config.pair].title.split("(")[0]} ${fixed?"":'<span class="badge green">오차 2% 이내</span>'}</h2>
   <form id="conditions" onsubmit="event.preventDefault();calculate()"><div class="fields goals">
     ${fixed?goalField("premium")+goalField("allowance"):goalField("target")}
     ${config.pair==="max"?"":goalField("rate")}
     <div class="summaryval">${fixed?"보험료 허용 범위":"역산 보험료"}<strong id="reference-value">${referenceGoal()}</strong></div></div>
   <fieldset class="priority"><legend>가입 구매자 수</legend>
+  <div class="limit-actions segments" role="group" aria-label="가입 구매자 수"><button type="button" aria-pressed="${config.unlimited}" onclick="setBuyerLimit(true)">제한 없음</button><button type="button" aria-pressed="${!config.unlimited}" onclick="setBuyerLimit(false)">최대 지정</button></div>
   <label>최대 <input type="number" id="max-buyers" min="5" step="1" style="width:7em" ${config.unlimited?"disabled":"required"} value="${config.maxBuyers??""}" oninput="setConfig('maxBuyers',this.value===''?null:this.valueAsNumber)"> 곳</label>
-  <label><input type="checkbox" id="count-unlimited" ${config.unlimited?"checked":""} onchange="config.unlimited=this.checked;invalidate();render()"> 제한 필요 없음</label>
+  <label><input type="checkbox" id="count-unlimited" ${config.unlimited?"checked":""} onchange="config.unlimited=this.checked;invalidate();restoreQuote();render()"> 제한 필요 없음</label>
   <label><input type="checkbox" id="wanted-only" ${config.wantedOnly?"checked":""} onchange="setConfig('wantedOnly',this.checked)"> 필수 구매자만 대상</label></fieldset>
   ${activeRows().some(b=>b.submission?.desiredCover!=null)?`<p><label>계약자 전체 잔여한도 초과 시 <select id="distribution" onchange="setConfig('distribution',this.value)">${options([["sequence","신청서 순번 우선"],["proportional","구매자별 인수 가능액 비례 배분"],["review","초과 조합 제외"]],config.distribution)}</select></label></p>`:""}
   <div id="run-feedback" role="alert" class="${feedback?"error":""}">${esc(feedback)} ${esc(remedy(feedback))}</div>${designWorker?'<p role="status">가입 조합을 비교하고 있습니다.</p>':""}</form></section>`;
@@ -2622,9 +3011,150 @@ const purposeCards={
  pr:{title:"확정 보험료 안에서 보험료율 최적화",description:"고객과 사전 확정된 보험료 안에서 원하시는 보험료율에 맞춰 설계해드립니다.",aside:"보증지점 추천이 왔는데 빨리 설계해줘야 하고 KPI도 맞춰야 할 때 필요하실걸요?"}
 };
 function choosePurpose(){
- const icons=["M4 18L10 12L14 15L21 6M14 6H21V13","M5 3H19V21H5ZM8 8H16M8 12H16M8 16H12","M3 7H8M12 7H21M3 17H13M17 17H21M8 5H12V9H8ZM13 15H17V19H13Z"];
- return `<h1>어떤 목적으로 설계하시나요?</h1><div class="purposes">${Object.entries(purposeCards).map(([key,{title,description,aside}],i)=>`<div class="purpose-card"><button type="button" data-design="${key}" aria-describedby="fields-${key}" aria-pressed="${key===config.pair}" onclick="changePair('${key}')"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${icons[i]}"/></svg></span><b>${title.replace(/(\(단,.*\))$/, '<span class="purpose-condition">$1</span>')}</b><span>${description}</span></button>${aside?`<span class="purpose-aside" aria-hidden="true">${aside}</span>`:""}<small id="fields-${key}">입력 항목<strong>${purposeInfo[key][0]}</strong></small></div>`).join("")}</div><p class="hint">모든 유형에서 필수 구매자의 신청 금액과 결제기간을 우선 반영합니다.</p>`;
+ const keys=Object.keys(purposeCards);
+ const short=["최대 보장","최적 조합","요율 최적화"];
+ return `<h1>어떤 설계가 필요한가요?</h1>
+ <div class="purpose-mobile segments" role="group" aria-label="목적 바로 선택">${keys.map((key,i)=>`<button aria-pressed="${key===config.pair}" onclick="changePair('${key}');showPurpose()">${short[i]}</button>`).join("")}</div>
+ <div class="purposes">${keys.map((key,i)=>{
+  const {title,description,aside}=purposeCards[key];
+  const text=title.split("(")[0],prefix=key==="ar"?"보장 범위와 비용의":"확정 보험료 안에서";
+  return `<div class="purpose-card"><button type="button" data-design="${key}" aria-describedby="fields-${key}" aria-pressed="${key===config.pair}" onclick="changePair('${key}')">
+   <span class="symbol">${studioIcon(key)}</span><span class="purpose-label">목적 0${i+1}</span>
+   <b>${prefix}<br> ${text.slice(prefix.length).trim()}</b><span class="purpose-copy">${description}</span>
+   ${key==="ar"?'<span class="badge">오차범위 2% 이내</span>':""}</button>
+   ${aside?`<span class="purpose-aside" aria-hidden="true">${aside}</span>`:""}
+   <small id="fields-${key}">입력 항목<strong>${purposeInfo[key][0]}</strong></small></div>`;
+ }).join("")}</div>`;
 }
+// UI helpers stay outside design-engine, which is also executed in a Worker.
+function studioIcon(name){
+ const path={
+  search:"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
+  down:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  up:"M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
+  cloud:"M6 17a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12 1 4.5 4.5 0 0 1 0 9M12 21V10m-4 4 4-4 4 4",
+  max:"M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6L12 2Zm-4 10 3 3 5-6",
+  ar:"M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10M9 4v4m9 2v4M6 16v4",
+  pr:"M6 18 18 6M9 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+ }[name];
+ return `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="${path}"/></svg>`;
+}
+function connectContractSearch(){
+ const input=byId("firm-query"),list=byId("firm-list");
+ if(!input)return;
+ const norm=s=>String(s||"").normalize("NFC").replace(/[\s-]/g,"").toLowerCase();
+ let hits=[],index=-1,composing=false;
+ function close(){
+  list.hidden=true;input.setAttribute("aria-expanded","false");
+  input.removeAttribute("aria-activedescendant");index=-1;
+ }
+ function mark(i){
+  index=i;
+  [...list.children].forEach((node,j)=>node.setAttribute("aria-selected",String(i===j)));
+  input.setAttribute("aria-activedescendant","firm-hit-"+i);
+ }
+ function update(){
+  const q=norm(input.value);
+  if(!q){close();return;}
+  const keys=c=>[c.name,c.bizNo,c.corporateNo].map(norm);
+  hits=Object.values(catalog).filter(c=>keys(c).some(k=>k.includes(q)))
+   .sort((a,b)=>Number(keys(b).includes(q))-Number(keys(a).includes(q)));
+  list.innerHTML=hits.map((c,i)=>`<div role="option" id="firm-hit-${i}" data-hit="${i}"><b>${esc(displayFirm(c.name))}</b>${contractTags(c)}<small>사업자 ${esc(c.bizNo||"—")}${c.corporateNo?" · 법인 "+esc(c.corporateNo):""}</small></div>`).join("")||'<div role="status">일치하는 계약자가 없습니다.</div>';
+  input.setAttribute("aria-expanded","true");list.hidden=false;list.scrollTop=0;
+  if(hits.length)mark(0);else{index=-1;input.removeAttribute("aria-activedescendant");}
+ }
+ function pick(i){
+  if(!hits[i])return;
+  selectContract(hits[i].code);byId("case-picker").focus({preventScroll:true});
+ }
+ input.onfocus=update;input.onblur=close;
+ input.addEventListener("compositionstart",()=>{composing=true;});
+ input.addEventListener("compositionend",()=>{composing=false;update();});
+ input.oninput=e=>{if(!composing&&!e.isComposing)update();};
+ list.onmousedown=e=>e.preventDefault();
+ list.onclick=e=>{const row=e.target.closest("[data-hit]");if(row)pick(+row.dataset.hit);};
+ input.onkeydown=e=>{
+  if(composing||e.isComposing||e.keyCode===229)return;
+  if(e.key==="Escape"){close();return;}
+  if(!["Enter","ArrowDown","ArrowUp"].includes(e.key))return;
+  e.preventDefault();
+  if(list.hidden){update();if(e.key!=="Enter")return;}
+  if(index<0)return;
+  if(e.key==="Enter"){pick(index);return;}
+  mark((index+(e.key==="ArrowDown"?1:-1)+hits.length)%hits.length);
+  list.children[index].scrollIntoView({block:"nearest"});
+ };
+}
+function connectRequestPanel(){
+ const field=byId("request-file"),zone=byId("request-drop"),lookup=byId("request-lookup");
+ const trigger=byId("request-lookup-toggle");
+ trigger.onclick=()=>{
+  lookup.hidden=!lookup.hidden;
+  trigger.setAttribute("aria-expanded",String(!lookup.hidden));
+  if(!lookup.hidden)byId("lookup-query").focus();
+ };
+ if(field.disabled)return;
+ const open=()=>{if(!uploading&&!designWorker)field.click();};
+ zone.onclick=open;
+ zone.ondragover=e=>{e.preventDefault();zone.classList.add("dragging");};
+ zone.ondragleave=e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove("dragging");};
+ zone.ondrop=e=>{
+  e.preventDefault();zone.classList.remove("dragging");
+  if(uploading||designWorker)return;
+  const files=e.dataTransfer.files;
+  if(files.length!==1||!/\.xlsx$/i.test(files[0].name)){
+   const status=byId("request-status");
+   status.classList.add("error");
+   status.textContent="엑셀 파일(.xlsx) 한 개를 선택하세요."+(progress().fileName?" · 기존 파일 유지 · "+progress().fileName:"");
+   return;
+  }
+  return uploadRequests({files});
+ };
+}
+function showPurpose(){
+ const row=view.querySelector(".purposes");
+ const active=row?.querySelector('button[aria-pressed="true"]')?.closest(".purpose-card");
+ if(!active||row.scrollWidth<=row.clientWidth)return;
+ row.scrollLeft+=active.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-active.offsetWidth)/2;
+}
+
+// Keep the persisted review columns intact. Only the interactive grid moves controls.
+function arrangeReview(){
+ const grid=view.querySelector(".screening"),review=byId("review-decisions");
+ const rows=[...grid.rows],headers=grid.tHead.rows[0];
+ const decisions=new Map();
+ if(review){
+  const second=review.querySelector("table");
+  for(const row of second.tBodies[0].rows){
+   const check=row.querySelector("[data-exclude]");
+   decisions.set(check.dataset.exclude,[check.closest("label"),row.querySelector("textarea")]);
+  }
+  for(const row of second.rows){row.deleteCell(-1);row.deleteCell(-1);}
+ }
+ const labels=["기업","판정","현금거래","업무요령 저촉","법적변제의무 종결","5% 이상 제외","최근 4분기 거래액"];
+ for(const row of rows){
+  const at=row.cells[5];
+  const newCell=document.createElement(row===headers?"th":"td");
+  if(row===headers)newCell.textContent=labels[5];
+  else{
+   const controls=decisions.get(row.querySelector("[data-buyer]").dataset.buyer);
+   newCell.className="decision";
+   if(controls)newCell.append(...controls);else newCell.textContent="—";
+  }
+  row.insertBefore(newCell,at);
+  row.insertBefore(row.cells[11],at);
+ }
+ labels.forEach((text,i)=>{headers.cells[i].textContent=text;});
+ for(const row of grid.tBodies[0].rows)
+  [...row.cells].forEach((cell,i)=>cell.dataset.label=headers.cells[i].textContent);
+}
+function setBuyerLimit(unlimited){
+ if(config.unlimited===unlimited)return;
+ byId("count-unlimited").click();
+ if(!unlimited)byId("max-buyers").focus();
+}
+
+
 function contractScreen(){
  const c=settings(),used=c.used;
  const cap=contractCap(c.usedRisk||0,used||0);
@@ -2633,8 +3163,9 @@ function contractScreen(){
  return `<h1>보험계약자를 선택해 주세요</h1>
  <section class="selection">
  <div class="selectors"><label>계약자 업체<select id="case-picker" onchange="selectContract(this.value)" ${Object.keys(catalog).length===1?"disabled":""}>${options(Object.values(catalog).map(o=>[o.code,contractLabel(o)]),source.code)}</select></label>
+ <div class="firmsearch"><label for="firm-query">계약자 검색</label><div class="querybox">${studioIcon("search")}<input type="search" id="firm-query" role="combobox" placeholder="기업명 · 법인등록번호 · 사업자등록번호" autocomplete="off" aria-label="기업명, 법인등록번호 또는 사업자등록번호" aria-controls="firm-list" aria-expanded="false" aria-autocomplete="list"></div><div id="firm-list" role="listbox" aria-label="계약자 검색 결과" hidden></div></div>
  <label>설계일<input type="date" id="design-day" value="${esc(c.designDay)}" min="${esc(source.established||"")}" onchange="changeDay(this)"></label></div>
- <div class="firm"><div><strong>${esc(source.name)}</strong> <b>${esc(source.grade)}</b>${contractTags(source)}<p>${esc(source.bizNo)} · ${esc(source.size)}</p></div>
+ <div class="firm"><div><strong>${esc(source.name)}</strong> <b>${esc(source.grade)}</b>${contractTags(source)}<p class="firm-no"><span>사업자등록번호　${esc(source.bizNo)}</span>${source.corporateNo?`<span>법인등록번호　${esc(source.corporateNo)}</span>`:""}<span>${esc(source.size)}</span></p></div>
  <div><span>현재 계약자 보험한도</span><strong>${cap/1e8}억 원</strong></div></div>
  <dl class="firmfacts">${item("기존 보험금액",used==null?"미확인":fmt(used))}${item("현재 잔여한도",used==null?"미확인":fmt(Math.max(0,cap-used)))}${item("구매자 수",data.length+"곳")}${item("창업 할인",label)}</dl>
  <p class="hint">기존·신규 보험금액 중 신용도 유의기업, 고위험업종, 법적변제의무 종결기업의 비중이 70%를 초과하면 한도는 50억 원입니다.</p>
@@ -2657,7 +3188,7 @@ function locateMissing(){
  statusFilter="전체";companyQuery="";tablePreferences.clear();step=1;render();
  const v=draft.get(item.id);
  if(v.legal&&!v.legalNote.trim()){byId("note-"+item.id).focus();return;}
- byId("review-decisions").open=true;byId("exclude-note-"+item.id).focus();
+ byId("exclude-note-"+item.id).focus();
 }
 // Per-contract drafts live in this tab only. They never enter the shared vault on navigation.
 function progress(){
@@ -2687,6 +3218,8 @@ function canCalculate(){
   }catch{return false;}
 }
 function drawSteps(){
+  byId("rail-company").innerHTML=`<small>CONTRACT</small><strong>${esc(source.name)}</strong><span>${esc(source.bizNo)} · ${esc(source.grade)}</span>`;
+  byId("rail-date").innerHTML=`<span>설계일</span><b>${esc(config.designDay)}</b>`;
   const state=progress();
   state.visited.add(step);
   const ready=!!output||canCalculate()||state.visited.has(4);
@@ -2738,7 +3271,12 @@ function render(){
  const pages=[contractScreen,()=>reviewScreen()+reviewPanel()+balanceSources(),choosePurpose,()=>`<h1>설계 조건을 입력해 주세요</h1>${goalPanel()}${requestPanel()}`,resultScreen];
  view.innerHTML=revisionBanner()+context+pages[step]()+filePanel();
  view.querySelector("h1").tabIndex=-1;
- if(step===4)wireProposal(view);setupTables(view);updateActions();
+ if(step===0)connectContractSearch();
+ if(step===1)arrangeReview();
+ if(step===2)showPurpose();
+ if(step===3)connectRequestPanel();
+ if(step===4)wireProposal(view);
+ setupTables(view);updateActions();
 }
 function clearRequests(){
  submitting++;uploading=false;progress().fileName="";progress().uploadError="";
@@ -3035,6 +3573,9 @@ const savedTags=new Set("section h1 h2 h3 h4 div p span strong b small em ul ol 
 function capturePage(markup){
  const t=document.createElement("template");t.innerHTML=markup;
  const root=t.content;
+ root.querySelectorAll(".firmsearch,#request-lookup,.request-actions,.request-heading .lookup,.limit-actions").forEach(el=>el.remove());
+ const firmNumber=root.querySelector(".firm-no");
+ if(firmNumber)firmNumber.textContent=[source.bizNo,source.size,source.corporateNo].filter(Boolean).join(" · ");
  root.querySelector("#search")?.closest(".sectionhead")?.remove();
  root.querySelectorAll(".comparison,.data-actions,#run-feedback,#request-status,script,svg,style,.grid-tools,button:not(.company-name),a").forEach(n=>n.remove());
  root.querySelectorAll(".company-name,textarea,select,input").forEach(n=>{
